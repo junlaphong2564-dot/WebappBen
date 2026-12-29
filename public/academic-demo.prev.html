@@ -1,0 +1,737 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>วิชาการ เบ็ญจะมะมหาราช</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Thai:wght@600;700;800&family=Anuphan:wght@400;500;600&display=swap">
+<style>
+/* Layout: teachers-first academic office: deadlines strip, then the forms shelf as the main body, guides, calendar and rules below */
+/* School colours: green (--plum) + red (--accent) on warm white, with gold and lotus pink from the emblem, blue as helper.
+   One meaning per colour: units (curriculum green, measurement red, registration blue, supervision gold);
+   calendar (exam red, deadline gold, event blue). */
+:root{
+  --paper:#FBF8F3; --paper-2:#F3EDE2; --peach:#FAEFD3; --ink:#1D1A16; --ink-soft:#5B544A;
+  --accent:#C62828; --accent-ink:#FFFFFF; --plum:#1B6B3A; --rule:#E4DCCD; --card:#FFFFFF;
+  --olive:#1B6B3A; --warn-bg:#FAEFD3; --warn-ink:#875C08;
+  --gold:#875C08; --pink:#B23A6E; --blue:#2A64A8; --on-color:#FFFFFF;
+  --green-soft:#E2F1E6; --red-soft:#FBE6E3; --gold-soft:#FAEFD3; --pink-soft:#FBE5EE; --blue-soft:#E3EEFA;
+  --display:"Noto Serif Thai","Trirong",Georgia,serif;
+  --body:"Anuphan","IBM Plex Sans Thai","Leelawadee UI",Tahoma,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#141311; --paper-2:#1C1A17; --peach:#382D16; --ink:#F3EEE6; --ink-soft:#BDB4A6;
+  --accent:#FF7A70; --accent-ink:#141311; --plum:#6FD08F; --rule:#36322B; --card:#221F1B;
+  --olive:#6FD08F; --warn-bg:#382D16; --warn-ink:#F0C15A;
+  --gold:#F0C15A; --pink:#F49BBB; --blue:#7FB2F0; --on-color:#141311;
+  --green-soft:#1E3326; --red-soft:#3A2220; --gold-soft:#382D16; --pink-soft:#3A2230; --blue-soft:#1E2B3C; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#141311; --paper-2:#1C1A17; --peach:#382D16; --ink:#F3EEE6; --ink-soft:#BDB4A6;
+  --accent:#FF7A70; --accent-ink:#141311; --plum:#6FD08F; --rule:#36322B; --card:#221F1B;
+  --olive:#6FD08F; --warn-bg:#382D16; --warn-ink:#F0C15A;
+  --gold:#F0C15A; --pink:#F49BBB; --blue:#7FB2F0; --on-color:#141311;
+  --green-soft:#1E3326; --red-soft:#3A2220; --gold-soft:#382D16; --pink-soft:#3A2230; --blue-soft:#1E2B3C; color-scheme:dark}
+.theme-btn{flex:none;display:inline-flex;align-items:center;gap:6px;font:600 .85rem var(--body);color:var(--ink);background:var(--card);border:1.5px solid var(--rule);border-radius:999px;padding:5px 12px;cursor:pointer}
+.theme-btn:hover{border-color:var(--plum)}
+.theme-btn i{font-style:normal;font-size:1rem;line-height:1}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.75;margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);line-height:1.4;text-wrap:balance;margin:0}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.eyebrow{font-size:.82rem;font-weight:600;letter-spacing:.05em;color:var(--gold)}
+.badge-wait{display:inline-block;font-size:.72rem;font-weight:600;padding:1px 9px;border-radius:999px;background:var(--warn-bg);color:var(--warn-ink);white-space:nowrap}
+section{padding-block:56px;scroll-margin-top:72px}
+.sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px;margin-bottom:24px}
+.sec-head h2{font-size:clamp(1.5rem,3vw,2.1rem);margin-top:2px}
+.sec-head p{max-width:50ch;color:var(--ink-soft);font-size:.96rem}
+#calendar .eyebrow{color:var(--blue)} #rules .eyebrow{color:var(--accent)} #guides .eyebrow{color:var(--gold)}
+#forms .eyebrow{color:var(--plum)} .phase2 .eyebrow{color:var(--pink)}
+
+/* demo bar */
+.demo{background:var(--gold);color:var(--on-color);font-size:.85rem;text-align:center;padding-block:6px}
+
+/* header */
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule)}
+.nav{display:flex;align-items:center;gap:18px;padding-block:10px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;line-height:1.3;min-width:0}
+.logo b{display:block;font-family:var(--display);font-weight:800;font-size:1.02rem;color:var(--plum)}
+.logo small{display:block;font-size:.78rem;color:var(--ink-soft)}
+.emblem{flex:none;width:42px;height:42px;border-radius:50%;border:2px dashed var(--rule);display:grid;place-items:center;font-size:.6rem;color:var(--ink-soft);text-align:center;line-height:1.1}
+.nav ul{display:flex;gap:16px;list-style:none;margin:0 0 0 auto;padding:0;font-weight:500;font-size:.95rem}
+.nav ul a{text-decoration:none;color:var(--ink-soft);white-space:nowrap}
+.nav ul a:hover{color:var(--ink)}
+.nav .soon{opacity:.55;cursor:default}
+.nav .soon small{font-size:.7rem}
+.logout{flex:none;font-size:.88rem;font-weight:600;text-decoration:none;color:var(--accent);border:1.5px solid var(--accent);border-radius:999px;padding:5px 14px;white-space:nowrap}
+.logout:hover{background:var(--accent);color:var(--accent-ink)}
+@media (max-width:1000px){.nav ul{display:none}.theme-btn{margin-left:auto}}
+@media (max-width:480px){.theme-btn span{display:none}}
+
+/* hero: greeting + deadlines */
+.top{display:grid;grid-template-columns:.8fr 1.2fr;gap:32px;align-items:start;padding-block:36px 40px}
+.top h1{font-size:clamp(1.8rem,4vw,2.8rem);font-weight:800;color:var(--plum);margin-top:6px}
+.top .lead{color:var(--ink-soft);margin-top:10px;max-width:38ch}
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.quick a{font-size:.9rem;font-weight:600;text-decoration:none;padding:7px 14px;border-radius:999px;border:1.5px solid var(--accent);color:var(--accent)}
+.quick a:hover{background:var(--accent);color:var(--accent-ink)}
+.quick a:nth-child(1){border-color:var(--plum);color:var(--plum)} .quick a:nth-child(1):hover{background:var(--plum);color:var(--on-color)}
+.quick a:nth-child(3){border-color:var(--gold);color:var(--gold)} .quick a:nth-child(3):hover{background:var(--gold);color:var(--on-color)}
+.quick a:nth-child(4){border-color:var(--pink);color:var(--pink)} .quick a:nth-child(4):hover{background:var(--pink);color:var(--on-color)}
+.deadlines{background:var(--gold-soft);border:1px solid color-mix(in srgb,var(--gold) 30%,transparent);border-radius:18px;padding:22px;min-width:0}
+.deadlines h2{font-size:1.15rem;display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
+.deadlines h2 small{font-family:var(--body);font-size:.82rem;font-weight:500;color:var(--ink-soft)}
+.dl-list{display:grid;gap:10px;margin-top:14px}
+.dl{display:grid;grid-template-columns:76px 1fr;gap:14px;align-items:center;background:var(--card);border-radius:12px;padding:12px 14px}
+.dl .count{text-align:center;line-height:1.1}
+.dl .count b{display:block;font-family:var(--display);font-size:1.8rem;color:var(--gold);font-variant-numeric:tabular-nums}
+.dl .count span{font-size:.75rem;color:var(--ink-soft)}
+.dl .count.urgent b{color:var(--accent)}
+.dl strong{display:block;font-weight:600;line-height:1.5}
+.dl em{font-style:normal;font-size:.86rem;color:var(--ink-soft)}
+@media (max-width:860px){.top{grid-template-columns:1fr}}
+
+/* announcements strip */
+.notice{border-block:1px solid var(--rule);background:var(--paper-2)}
+.notice .wrap{display:flex;flex-direction:column;gap:6px;padding-block:12px;font-size:.94rem}
+.notice-row{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.pill{font-size:.75rem;font-weight:600;padding:1px 10px;border-radius:999px;background:var(--accent);color:var(--accent-ink)}
+.pill.news{background:var(--blue);color:var(--on-color)}
+.notice time{color:var(--ink-soft);font-size:.85rem;font-variant-numeric:tabular-nums}
+
+/* forms shelf */
+.tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:14px}
+.search{flex:1 1 280px;max-width:460px;font:inherit;font-size:1rem;color:var(--ink);background:var(--card);border:1.5px solid var(--rule);border-radius:999px;padding:10px 18px}
+.search:focus{outline:none;border-color:var(--accent)}
+.count-note{font-size:.88rem;color:var(--ink-soft)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.chips button{font:500 .9rem var(--body);padding:6px 14px;border-radius:999px;border:1px solid var(--rule);background:var(--card);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chips.small button{font-size:.82rem;padding:4px 12px}
+.chips button[data-v="หลักสูตร"][aria-pressed="true"]{background:var(--plum);border-color:var(--plum);color:var(--on-color)}
+.chips button[data-v="วัดผล"][aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-color)}
+.chips button[data-v="ทะเบียน"][aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:var(--on-color)}
+.chips button[data-v="นิเทศ"][aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--on-color)}
+.files{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:16px}
+.file{display:grid;grid-template-columns:46px 1fr auto;gap:14px;align-items:center;background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:12px 16px;min-width:0}
+.ext{display:grid;place-items:center;width:46px;height:54px;border-radius:4px 14px 4px 4px;font-size:.7rem;font-weight:700}
+.ext{background:var(--ink-soft);color:var(--paper)}
+.ext.DOCX{background:var(--blue);color:var(--on-color)}
+.ext.XLSX{background:var(--plum);color:var(--on-color)}
+.ext.PDF{background:var(--accent);color:var(--on-color)}
+.ext.PPTX{background:var(--gold);color:var(--on-color)}
+.ext.JPG,.ext.PNG{background:var(--pink);color:var(--on-color)}
+.attach{display:inline-block;font-size:.82rem;font-weight:600;color:var(--plum);text-decoration:none;border-bottom:1px dashed currentColor;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom}
+.attach:hover{color:var(--accent)}
+.viewer{border:0;padding:0;width:min(960px,calc(100vw - 24px));height:min(88vh,900px);max-width:none;max-height:none;border-radius:16px;background:var(--card);color:var(--ink);box-shadow:0 30px 80px rgb(0 0 0 / .45);overflow:hidden}
+.viewer::backdrop{background:rgb(20 16 10 / .72)}
+.viewer[open]{display:flex;flex-direction:column}
+.viewer-head{display:flex;align-items:center;gap:10px;padding:10px 12px 10px 18px;border-bottom:1px solid var(--rule);background:var(--paper-2)}
+.viewer-head b{flex:1;min-width:0;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.viewer-head a{font-size:.85rem;font-weight:600;color:var(--plum);text-decoration:none;white-space:nowrap}
+.viewer-close{flex:none;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--rule);background:var(--card);color:var(--ink);font-size:1.3rem;line-height:1;cursor:pointer}
+.viewer-close:hover{border-color:var(--accent);color:var(--accent)}
+.viewer-body{position:relative;flex:1;background:var(--paper)}
+.viewer-body iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.viewer-wait{position:absolute;inset:0;display:grid;place-items:center;color:var(--ink-soft);font-size:.95rem}
+@media (max-width:600px){.viewer{width:100vw;height:100dvh;border-radius:0}.viewer-head a span{display:none}}
+
+.file b{display:block;font-weight:600;line-height:1.45}
+.file .used{font-size:.88rem;color:var(--ink-soft);line-height:1.5}
+.file .meta{font-size:.78rem;color:var(--ink-soft);margin-top:3px;display:flex;gap:8px;flex-wrap:wrap}
+.file .unit{font-weight:600;color:var(--ink-soft)}
+.file .unit.u-curr{color:var(--plum)} .file .unit.u-eval{color:var(--accent)} .file .unit.u-reg{color:var(--blue)} .file .unit.u-sup{color:var(--gold)}
+.open{font:600 .88rem var(--body);color:var(--accent);text-decoration:none;white-space:nowrap}
+.open[aria-disabled="true"]{color:var(--ink-soft);opacity:.7;cursor:not-allowed}
+.empty{color:var(--ink-soft);padding:14px 0}
+@media (max-width:780px){.files{grid-template-columns:1fr}.file{grid-template-columns:40px 1fr}.file .open{grid-column:2}}
+
+.band{background:var(--paper-2);border-block:1px solid var(--rule)}
+
+/* guides */
+.guides{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.guide{background:var(--card);border:1px solid var(--rule);border-radius:4px 14px 14px 4px;position:relative;padding:18px 18px 16px 34px;min-width:0}
+.guide::before{content:"";position:absolute;left:18px;top:0;bottom:0;border-left:2px solid color-mix(in srgb,var(--accent) 45%,transparent)}
+.guide h3{font-size:1.1rem}
+.guide ol{margin:10px 0 0;padding-left:20px;font-size:.93rem;color:var(--ink-soft);line-height:1.7}
+.guide li{padding-block:3px}
+.guide li::marker{color:var(--accent);font-weight:700}
+.guide:nth-child(3n+2)::before{border-left-color:color-mix(in srgb,var(--plum) 55%,transparent)} .guide:nth-child(3n+2) li::marker{color:var(--plum)}
+.guide:nth-child(3n)::before{border-left-color:color-mix(in srgb,var(--gold) 55%,transparent)} .guide:nth-child(3n) li::marker{color:var(--gold)}
+@media (max-width:900px){.guides{grid-template-columns:1fr}}
+
+/* calendar */
+.cal{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.month{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:16px 18px;min-width:0}
+.month h3{font-size:1.08rem;margin-bottom:4px}
+.month ul{list-style:none;margin:0;padding:0}
+.month li{display:grid;grid-template-columns:78px 1fr;gap:10px;padding-block:8px;border-bottom:1px dashed var(--rule);font-size:.93rem;line-height:1.55}
+.month li:last-child{border-bottom:0}
+.month time{font-weight:600;color:var(--blue);font-variant-numeric:tabular-nums}
+.month li.t-exam time{color:var(--accent)} .month li.t-deadline time{color:var(--gold)}
+.month li.past{opacity:.5}
+.tag{display:inline-block;margin-left:6px;font-size:.7rem;font-weight:600;padding:0 8px;border-radius:999px;vertical-align:1px}
+.tag.exam{background:var(--accent);color:var(--on-color)}
+.tag.deadline{background:var(--gold);color:var(--on-color)}
+.tag.event{background:var(--blue-soft);color:var(--blue)}
+@media (max-width:900px){.cal{grid-template-columns:1fr}}
+.cal-more{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;margin-top:20px}
+.more-btn{font:600 .95rem var(--body);color:var(--plum);background:var(--card);border:1.5px solid var(--plum);border-radius:999px;padding:8px 22px;cursor:pointer}
+.more-btn:hover{background:var(--plum);color:var(--paper)}
+.timetable-btns{display:flex;flex-wrap:wrap;gap:10px}
+.timetable-btn{display:inline-flex;align-items:center;gap:8px;font:600 1rem var(--body);color:var(--accent-ink);background:var(--accent);border:2px solid var(--accent);border-radius:999px;padding:10px 22px;text-decoration:none;transition:transform .2s ease}
+.timetable-btn:hover{transform:translateY(-2px)}
+#teach-btn{background:var(--plum);border-color:var(--plum);color:var(--on-color)}
+#study-btn{background:var(--blue);border-color:var(--blue);color:var(--on-color)}
+#teach-btn[aria-disabled="true"],#study-btn[aria-disabled="true"],.timetable-btn[aria-disabled="true"]{background:transparent;color:var(--ink-soft);border-color:var(--rule);cursor:default;transform:none}
+[hidden]{display:none!important}
+.load-state{padding-block:10px;font-size:.92rem;color:var(--ink-soft);text-align:center}
+.load-state.fail{color:var(--accent);font-weight:600}
+.month{display:flex;flex-direction:column}
+.month-more{align-self:flex-start;margin-top:8px;font:600 .85rem var(--body);color:var(--plum);background:transparent;border:0;padding:4px 0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.month-more:hover{color:var(--accent)}
+.month .past-label{font-family:var(--body);font-size:.72rem;font-weight:600;color:var(--ink-soft);margin-left:6px}
+
+/* rules */
+.rules-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+.grades{width:100%;border-collapse:collapse;font-size:.94rem;font-variant-numeric:tabular-nums;background:var(--card);border:1px solid var(--rule)}
+.grades th,.grades td{padding:8px 14px;text-align:left;border-bottom:1px solid var(--rule)}
+.grades th{font-weight:600;background:var(--paper-2)}
+.grades td:first-child{font-family:var(--display);font-weight:700;color:var(--accent);width:64px}
+.evcal{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:18px 18px 8px;min-width:0}
+.evcal h3{font-family:var(--body);font-size:1.02rem;font-weight:600;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.ev-legend{display:flex;gap:8px;margin:8px 0 6px;font-size:.78rem}
+.who{display:inline-block;font-size:.72rem;font-weight:600;padding:1px 9px;border-radius:999px;white-space:nowrap}
+.who.t{background:var(--plum);color:var(--on-color)}
+.who.s{background:var(--blue);color:var(--on-color)}
+.who.a{background:var(--paper-2);color:var(--ink);border:1px solid var(--rule)}
+.ev-list{list-style:none;margin:0;padding:0}
+.ev-list li{display:grid;grid-template-columns:86px 1fr auto;gap:12px;align-items:center;padding-block:10px;border-top:1px dashed var(--rule)}
+.ev-list time{font-weight:600;color:var(--plum);font-variant-numeric:tabular-nums;line-height:1.35;font-size:.92rem}
+.ev-list .what{min-width:0;line-height:1.5;font-size:.94rem}
+.ev-list .what .who{margin-right:6px;vertical-align:1px}
+.ev-list .st{font-size:.78rem;font-weight:600;white-space:nowrap;color:var(--ink-soft)}
+.ev-list .st.soon{color:var(--accent)}
+.ev-list .st.now{color:var(--accent-ink);background:var(--accent);padding:1px 9px;border-radius:999px}
+.ev-list li.past{opacity:.5}
+@media (max-width:480px){.ev-list li{grid-template-columns:72px 1fr}.ev-list .st{grid-column:2}}
+.rules{display:grid;gap:12px}
+.rule{background:var(--card);border:1px solid var(--rule);border-left:4px solid var(--accent);border-radius:6px 12px 12px 6px;padding:12px 16px}
+.rule h3{font-family:var(--body);font-size:1rem;font-weight:600;display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.rule p{font-size:.92rem;color:var(--ink-soft);margin-top:2px}
+.ratio{display:flex;height:34px;border-radius:8px;overflow:hidden;margin:8px 0 4px;font-size:.76rem;font-weight:600}
+.ratio div{display:grid;place-items:center;text-align:center;line-height:1.2}
+.r1{background:var(--plum);color:var(--on-color)}
+.r2{background:var(--gold);color:var(--on-color)}
+@media (max-width:860px){.rules-grid{grid-template-columns:1fr}}
+
+/* phase 2 teaser */
+.later{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.door{border:1.5px dashed color-mix(in srgb,var(--pink) 45%,var(--rule));background:var(--pink-soft);border-radius:14px;padding:16px 18px;color:var(--ink-soft)}
+.door b{display:block;color:var(--ink);font-family:var(--display)}
+@media (max-width:640px){.later{grid-template-columns:1fr}}
+
+footer{background:var(--ink);color:var(--paper);padding-block:32px;margin-top:8px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px;font-size:.92rem}
+footer b{font-family:var(--display);font-size:1.05rem}
+footer .muted{opacity:.75}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+.emblem-img{flex:none;width:44px;height:44px;object-fit:contain}
+
+/* === iOS Frosted Glass (Liquid Glass) Theme Layer === */
+:root{
+  --glass-bg:rgba(255,255,255,0.62);
+  --glass-bg-strong:rgba(255,255,255,0.78);
+  --glass-border:rgba(255,255,255,0.78);
+  --glass-highlight:inset 0 1px 0 rgba(255,255,255,0.92);
+  --glass-shadow:0 10px 30px rgba(24,28,24,0.08), 0 2px 8px rgba(24,28,24,0.04);
+  --glass-blur:blur(22px) saturate(180%);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --glass-bg:rgba(36,34,30,0.62);
+  --glass-bg-strong:rgba(42,39,34,0.78);
+  --glass-border:rgba(255,255,255,0.14);
+  --glass-highlight:inset 0 1px 0 rgba(255,255,255,0.16);
+  --glass-shadow:0 12px 34px rgba(0,0,0,0.34), 0 2px 8px rgba(0,0,0,0.2);
+}}
+:root[data-theme="dark"]{
+  --glass-bg:rgba(36,34,30,0.62);
+  --glass-bg-strong:rgba(42,39,34,0.78);
+  --glass-border:rgba(255,255,255,0.14);
+  --glass-highlight:inset 0 1px 0 rgba(255,255,255,0.16);
+  --glass-shadow:0 12px 34px rgba(0,0,0,0.34), 0 2px 8px rgba(0,0,0,0.2);
+}
+
+body{
+  background:
+    radial-gradient(circle at 12% 10%, rgba(27,107,58,0.14), transparent 40%),
+    radial-gradient(circle at 88% 8%, rgba(42,100,168,0.13), transparent 38%),
+    radial-gradient(circle at 82% 58%, rgba(178,58,110,0.10), transparent 42%),
+    radial-gradient(circle at 18% 85%, rgba(212,162,48,0.12), transparent 40%),
+    var(--paper);
+  background-attachment:fixed;
+}
+
+.demo{
+  background:color-mix(in srgb,var(--gold) 88%,transparent);
+  -webkit-backdrop-filter:blur(12px) saturate(160%);
+  backdrop-filter:blur(12px) saturate(160%);
+}
+
+header{
+  background:var(--glass-bg-strong);
+  -webkit-backdrop-filter:var(--glass-blur);
+  backdrop-filter:var(--glass-blur);
+  border-bottom:1px solid var(--glass-border);
+  box-shadow:0 4px 20px rgba(0,0,0,0.06), var(--glass-highlight);
+}
+.nav ul a{
+  padding:5px 11px;border-radius:999px;transition:background .18s ease,color .18s ease;
+}
+.nav ul a:hover{background:color-mix(in srgb,var(--plum) 12%,transparent);color:var(--plum)}
+
+.theme-btn,.logout,.quick a,.chips button,.more-btn,.viewer-close{
+  background:var(--glass-bg);
+  -webkit-backdrop-filter:blur(16px) saturate(180%);
+  backdrop-filter:blur(16px) saturate(180%);
+  border:1px solid var(--glass-border);
+  box-shadow:0 4px 14px rgba(0,0,0,0.06), var(--glass-highlight);
+  transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+}
+.theme-btn:hover,.logout:hover,.quick a:hover,.chips button:hover,.more-btn:hover{
+  transform:translateY(-1px);
+  box-shadow:0 8px 20px rgba(0,0,0,0.10), var(--glass-highlight);
+}
+
+.deadlines,.dl,.file,.guide,.month,.evcal,.rule,.grades,.door,.viewer{
+  background:var(--glass-bg);
+  -webkit-backdrop-filter:var(--glass-blur);
+  backdrop-filter:var(--glass-blur);
+  border:1px solid var(--glass-border);
+  box-shadow:var(--glass-shadow), var(--glass-highlight);
+}
+.deadlines,.month,.evcal,.door{border-radius:22px}
+.dl,.file,.rule{border-radius:18px;transition:transform .18s ease,box-shadow .18s ease}
+.dl:hover,.file:hover,.rule:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(24,28,24,0.11), var(--glass-highlight)}
+.guide{border-radius:8px 20px 20px 8px}
+
+.notice,.band{
+  background:color-mix(in srgb,var(--glass-bg) 52%,transparent);
+  -webkit-backdrop-filter:blur(16px) saturate(160%);
+  backdrop-filter:blur(16px) saturate(160%);
+  border-block:1px solid var(--glass-border);
+}
+
+.search{
+  background:var(--glass-bg-strong);
+  -webkit-backdrop-filter:blur(18px) saturate(180%);
+  backdrop-filter:blur(18px) saturate(180%);
+  border:1px solid var(--glass-border);
+  box-shadow:0 6px 18px rgba(0,0,0,0.06), var(--glass-highlight);
+}
+.search:focus{border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 16%,transparent), var(--glass-highlight)}
+
+.viewer{border-radius:24px}
+.viewer::backdrop{background:rgba(15,18,16,0.48);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.viewer-head{background:var(--glass-bg-strong);border-bottom:1px solid var(--glass-border)}
+
+.timetable-btn{
+  box-shadow:0 8px 22px rgba(0,0,0,0.14), inset 0 1px 0 rgba(255,255,255,0.4);
+  border:1px solid rgba(255,255,255,0.35);
+}
+</style>
+<script>
+/* Theme switch shared by both pages: remembers the choice in this browser */
+(function(){
+  try{ var t=localStorage.getItem('theme'); if(t==='dark'||t==='light') document.documentElement.setAttribute('data-theme',t); }catch(e){}
+  document.addEventListener('DOMContentLoaded',function(){
+    var b=document.getElementById('theme-btn'); if(!b) return;
+    function cur(){ return document.documentElement.getAttribute('data-theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'); }
+    function label(){ var d=cur()==='dark'; b.querySelector('i').textContent=d?'☀':'☾'; b.querySelector('span').textContent=d?'โหมดสว่าง':'โหมดมืด'; b.setAttribute('aria-label',d?'เปลี่ยนเป็นโหมดสว่าง':'เปลี่ยนเป็นโหมดมืด'); }
+    b.addEventListener('click',function(){ var n=cur()==='dark'?'light':'dark'; document.documentElement.setAttribute('data-theme',n); try{localStorage.setItem('theme',n);}catch(e){} label(); });
+    label();
+  });
+})();
+</script>
+</head>
+<body>
+
+<div class="demo">หน้าตัวอย่าง (DEMO) ข้อมูล วันที่ และระเบียบทั้งหมดยังรอยืนยันจากกลุ่มบริหารวิชาการ</div>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top">
+      <img class="emblem-img" src="logo.png" alt="ตราโรงเรียนเบ็ญจะมะมหาราช" onerror="this.nextElementSibling.hidden=false;this.remove()"><span class="emblem" hidden aria-hidden="true">ตรา<br>รร.</span>
+      <span><b>กลุ่มบริหารวิชาการ</b><small>โรงเรียนเบ็ญจะมะมหาราช</small></span>
+    </a>
+    <ul>
+      <li><a href="#forms">แบบฟอร์ม</a></li>
+      <li><a href="#deadlines">กำหนดส่ง</a></li>
+      <li><a href="#guides">คู่มือ SGS / ปพ.5</a></li>
+      <li><a href="#calendar">ปฏิทิน</a></li>
+      <li><a href="#rules">ระเบียบวัดผล</a></li>
+      <li><span class="soon" title="เฟส 2">นักเรียน <small>(เร็ว ๆ นี้)</small></span></li>
+      <li><span class="soon" title="เฟส 2">ผู้ปกครอง <small>(เร็ว ๆ นี้)</small></span></li>
+    </ul>
+    <button class="theme-btn" id="theme-btn" type="button"><i aria-hidden="true">☾</i><span>โหมดมืด</span></button>
+    <a class="logout" href="index.html">หน้าแรก</a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="load-state wrap" id="load-state" role="status">กำลังโหลดข้อมูล…</div>
+  <div class="wrap top">
+    <div>
+      <p class="eyebrow" id="term-label">ภาคเรียนที่ 2 ปีการศึกษา 2569</p>
+      <h1>สำหรับครู<br>ทุกแบบฟอร์มและกำหนดส่ง</h1>
+      <p class="lead">ดาวน์โหลดเอกสาร ดูวันส่งงาน และขั้นตอนบันทึกคะแนน รวมไว้ที่เดียว</p>
+      <div class="quick" aria-label="ลิงก์ด่วน">
+        <a href="#forms" data-unit="หลักสูตร">เอกสารแผนการสอน</a>
+        <a href="#forms" data-unit="วัดผล">เอกสารต้นฉบับข้อสอบ</a>
+        <a href="#guides">บันทึก ปพ.5</a>
+        <a href="#forms" data-q="มส">คำร้อง มส. / 0 / ร</a>
+      </div>
+    </div>
+    <div class="deadlines" id="deadlines" aria-labelledby="dl-h">
+      <h2 id="dl-h">กำหนดส่งที่ใกล้ที่สุด <small id="today-label"></small></h2>
+      <div class="dl-list" id="dl-list"></div>
+    </div>
+  </div>
+
+  <div class="notice"><div class="wrap" id="notices"></div></div>
+
+  <section id="calendar">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="eyebrow">ปฏิทินวิชาการ</p><h2>ภาคเรียนที่ 2/2569</h2></div>
+        <div class="timetable-btns">
+          <a class="timetable-btn" id="teach-btn" href="#calendar" aria-disabled="true">📅 ตารางสอน</a>
+          <a class="timetable-btn" id="study-btn" href="#calendar" aria-disabled="true">📅 ตารางเรียน</a>
+        </div>
+      </div>
+      <div class="cal" id="cal"></div>
+      <div class="cal-more">
+        <button type="button" class="more-btn" id="cal-toggle" aria-controls="cal" aria-expanded="false">แสดงทั้งหมด</button>
+        <span class="count-note" id="cal-note"></span>
+      </div>
+    </div>
+  </section>
+
+  <section id="rules" class="band">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="eyebrow">วัดและประเมินผล</p><h2>ระเบียบวัดผลฉบับสรุป</h2></div>
+        <p>สรุปให้อ่านจบในหน้าเดียว ฉบับเต็มอยู่ในชั้นเอกสาร หมวดวัดผล</p>
+      </div>
+      <div class="rules-grid">
+        <div class="evcal" aria-labelledby="ev-h">
+          <h3 id="ev-h">ปฏิทินงานวัดผลและประเมินผล <span class="badge-wait">ตัวอย่าง/รอยืนยัน</span></h3>
+          <div class="ev-legend"><span class="who t">ครู</span><span class="who s">นักเรียน</span><span class="who a">ทุกคน</span></div>
+          <ol class="ev-list" id="ev-list"></ol>
+        </div>
+        <div class="rules" id="rule-list">
+          <div class="rule">
+            <h3>สัดส่วนคะแนน (ตัวอย่างจาก ท33102) <span class="badge-wait">ตัวอย่าง</span></h3>
+            <div class="ratio" role="img" aria-label="ก่อนกลางภาค 30 กลางภาค 20 หลังกลางภาค 30 ปลายภาค 20">
+              <div class="r1" style="flex:30">ก่อนกลางภาค 30</div><div class="r2" style="flex:20">กลางภาค 20</div><div class="r1" style="flex:30;opacity:.85">หลังกลางภาค 30</div><div class="r2" style="flex:20;opacity:.85">ปลายภาค 20</div>
+            </div>
+            <p>แต่ละรายวิชากำหนดตามโครงสร้างรายวิชาที่ส่งฝ่ายวิชาการ</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="guides">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="eyebrow">คู่มือทีละขั้น</p><h2>ทำตามได้เลย ไม่ต้องเปิดคู่มือเล่มยาว</h2></div>
+        <p><span class="badge-wait">รอยืนยัน</span> ขั้นตอนเป็นตัวอย่าง ให้งานวัดผลตรวจและแก้ให้ตรงกับระบบของโรงเรียน</p>
+      </div>
+      <div class="guides" id="guide-list"></div>
+    </div>
+  </section>
+
+  <section id="forms" class="band">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="eyebrow">ดาวน์โหลด</p><h2>แบบฟอร์มและเอกสาร</h2></div>
+        <p>ทุกไฟล์บอกว่าใช้ทำอะไรและปรับปรุงล่าสุดเมื่อไร ในหน้าตัวอย่างนี้ยังไม่ได้ลิงก์ไฟล์จริง</p>
+      </div>
+      <div class="tools">
+        <label for="q" class="eyebrow" style="flex-basis:100%">ค้นหาเอกสาร</label>
+        <input id="q" class="search" type="search" placeholder="เช่น แผนการสอน, ปพ.5, ข้อสอบ, มส" autocomplete="off">
+        <span class="count-note" id="count-note" aria-live="polite"></span>
+      </div>
+      <div class="chips" role="group" aria-label="กรองตามงาน" id="unit-chips"></div>
+      <div class="chips small" role="group" aria-label="กรองตามชนิดไฟล์" id="type-chips"></div>
+      <div class="files" id="files"></div>
+      <p class="empty" id="files-empty" hidden>ไม่พบเอกสารที่ตรงกับคำค้น ลองพิมพ์คำอื่นหรือกด "ทุกงาน"</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head phase2"><div><p class="eyebrow">เฟส 2</p><h2>กำลังจะมา</h2></div></div>
+      <div class="later">
+        <div class="door"><b>หน้านักเรียน</b>ตารางสอบ คำร้องสอบแก้ตัว และขอ ปพ.1 / ใบรับรอง</div>
+        <div class="door"><b>หน้าผู้ปกครอง</b>วันสอบ วันรับผลการเรียน และช่องทางติดต่อ</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<dialog class="viewer" id="viewer" aria-labelledby="viewer-title">
+  <div class="viewer-head">
+    <b id="viewer-title">ไฟล์แนบ</b>
+    <a id="viewer-open" href="#" target="_blank" rel="noopener">↗ <span>เปิดในแท็บใหม่</span></a>
+    <button class="viewer-close" id="viewer-close" type="button" aria-label="ปิดตัวอย่างไฟล์">✕</button>
+  </div>
+  <div class="viewer-body">
+    <div class="viewer-wait">กำลังโหลดตัวอย่าง…</div>
+    <iframe id="viewer-frame" title="ตัวอย่างไฟล์แนบ" allow="autoplay"></iframe>
+  </div>
+</dialog>
+
+<footer>
+  <div class="wrap">
+    <div><b>กลุ่มบริหารวิชาการ โรงเรียนเบ็ญจะมะมหาราช</b><br><span class="muted">สำนักงานเขตพื้นที่การศึกษามัธยมศึกษาอุบลราชธานี อำนาจเจริญ</span></div>
+    <div class="muted">ห้อง / เบอร์โทร / เวลาทำการ: รอข้อมูลจากฝ่ายวิชาการ</div>
+  </div>
+</footer>
+
+<script>
+function renderSite(SITE){
+  // timetable links set by the admin (settings.teachTableUrl / settings.studyTableUrl)
+  [['teach-btn','teachTableUrl','ตารางสอน'],['study-btn','studyTableUrl','ตารางเรียน']].forEach(function(t){
+    var b=document.getElementById(t[0]), url=(SITE.settings||{})[t[1]];
+    if(!b) return;
+    if(!url){ b.textContent='📅 '+t[2]+' (ยังไม่มีลิงก์)'; return; }
+    b.href=url; b.target='_blank'; b.rel='noopener'; b.removeAttribute('aria-disabled');
+    b.addEventListener('click',function(e){ if(openViewer(url,t[2])) e.preventDefault(); });
+  });
+  var TH_M = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+  var TH_MF = ['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
+  function d(s){ var p=s.split('-'); return new Date(+p[0], +p[1]-1, +p[2]); }
+  function thShort(s){ var x=d(s); return x.getDate()+' '+TH_M[x.getMonth()]; }
+  function thFull(s){ var x=d(s); return x.getDate()+' '+TH_M[x.getMonth()]+' '+(x.getFullYear()+543); }
+  function range(c){ if(!c.end) return thShort(c.start); var a=d(c.start), b=d(c.end);
+    return a.getMonth()===b.getMonth() ? a.getDate()+'–'+b.getDate()+' '+TH_M[b.getMonth()] : thShort(c.start)+' – '+thShort(c.end); }
+  function el(tag, cls, text){ var e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e; }
+  function attachLink(o){
+    var a=el('a','attach','📎 เปิดไฟล์แนบ');
+    a.href=o.attachmentUrl; a.target='_blank'; a.rel='noopener';
+    a.setAttribute('aria-label','ดูไฟล์แนบ '+(o.attachmentName||''));
+    a.addEventListener('click',function(e){ if(openViewer(o.attachmentUrl,o.attachmentName)) e.preventDefault(); });
+    return a;
+  }
+  var today = new Date(); today.setHours(0,0,0,0);
+  var DAY = 86400000;
+
+  document.getElementById('today-label').textContent = 'วันนี้ '+thFull(today.getFullYear()+'-'+(today.getMonth()+1)+'-'+today.getDate());
+
+  // deadlines
+  var dl = SITE.calendar.filter(function(c){ return c.type==='deadline' && d(c.start)>=today; })
+    .sort(function(a,b){ return d(a.start)-d(b.start); }).slice(0,3);
+  var dlList = document.getElementById('dl-list');
+  if(!dl.length){ dlList.appendChild(el('p',null,'ไม่มีกำหนดส่งที่ค้างอยู่ในภาคเรียนนี้')); }
+  dl.forEach(function(c){
+    var n = Math.round((d(c.start)-today)/DAY);
+    var row = el('div','dl');
+    var cnt = el('div','count'+(n<=7?' urgent':''));
+    cnt.appendChild(el('b',null, n===0?'วันนี้':String(n)));
+    cnt.appendChild(el('span',null, n===0?'ครบกำหนด':'วัน'));
+    var txt = el('div'); txt.appendChild(el('strong',null,c.title));
+    txt.appendChild(el('em',null,'ภายใน '+thFull(c.start)+(c.note?' · '+c.note:'')));
+    row.appendChild(cnt); row.appendChild(txt); dlList.appendChild(row);
+  });
+
+  // announcements
+  var nb = document.getElementById('notices');
+  SITE.announcements.forEach(function(a){
+    var r = el('div','notice-row');
+    r.appendChild(el('span', a.pinned?'pill':'pill news', a.pinned?'ประกาศ':'ข่าว'));
+    r.appendChild(el('time',null,thFull(a.date)));
+    r.appendChild(el('span',null,a.title));
+    if(a.attachmentUrl) r.appendChild(attachLink(a));
+    nb.appendChild(r);
+  });
+
+  // documents
+  var units = ['ทุกงาน','หลักสูตร','วัดผล','ทะเบียน','นิเทศ'], types=['ทุกชนิด','DOCX','XLSX','PDF'];
+  var state = {unit:'ทุกงาน', type:'ทุกชนิด'};
+  var q = document.getElementById('q'), list=document.getElementById('files'), empty=document.getElementById('files-empty'), note=document.getElementById('count-note');
+  function chips(id, values, key){
+    var box=document.getElementById(id);
+    values.forEach(function(v){
+      var b=el('button',null,v); b.type='button'; b.dataset.v=v; b.setAttribute('aria-pressed', String(state[key]===v));
+      b.addEventListener('click', function(){ setFilter(key,v); }); box.appendChild(b);
+    });
+  }
+  function setFilter(key,v){
+    state[key]=v;
+    document.querySelectorAll('#'+(key==='unit'?'unit-chips':'type-chips')+' button').forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.v===v)); });
+    renderDocs();
+  }
+  function renderDocs(){
+    var s=q.value.trim().toLowerCase();
+    var rows=SITE.documents.filter(function(f){
+      return (state.unit==='ทุกงาน'||f.unit===state.unit) && (state.type==='ทุกชนิด'||f.format===state.type) &&
+        (!s || (f.title+' '+f.usedFor+' '+f.unit).toLowerCase().indexOf(s)>-1);
+    });
+    list.innerHTML='';
+    rows.forEach(function(f){
+      var c=el('article','file');
+      c.appendChild(el('div','ext '+f.format,f.format));
+      var mid=el('div'); mid.style.minWidth='0';
+      mid.appendChild(el('b',null,f.title));
+      mid.appendChild(el('p','used','ใช้สำหรับ: '+f.usedFor));
+      var meta=el('div','meta'); meta.appendChild(el('span','unit u-'+({'หลักสูตร':'curr','วัดผล':'eval','ทะเบียน':'reg','นิเทศ':'sup'}[f.unit]||'x'),'งาน'+f.unit)); meta.appendChild(el('span',null,'ปรับปรุง '+thFull(f.updated)));
+      mid.appendChild(meta); c.appendChild(mid);
+      var a=el('a','open', f.driveUrl?'เปิดไฟล์':'ยังไม่มีไฟล์');
+      if(f.driveUrl){ a.href=f.driveUrl; a.target='_blank'; a.rel='noopener'; } else { a.setAttribute('aria-disabled','true'); }
+      c.appendChild(a); list.appendChild(c);
+    });
+    empty.hidden = rows.length>0;
+    note.textContent = 'พบ '+rows.length+' จาก '+SITE.documents.length+' รายการ';
+  }
+  chips('unit-chips',units,'unit'); chips('type-chips',types,'type');
+  q.addEventListener('input',renderDocs);
+  document.querySelectorAll('.quick a[data-unit]').forEach(function(a){ a.addEventListener('click',function(){ q.value=''; setFilter('type','ทุกชนิด'); setFilter('unit',a.dataset.unit); }); });
+  document.querySelectorAll('.quick a[data-q]').forEach(function(a){ a.addEventListener('click',function(){ setFilter('unit','ทุกงาน'); q.value=a.dataset.q; renderDocs(); }); });
+  renderDocs();
+
+  // guides
+  var gl=document.getElementById('guide-list');
+  SITE.guides.forEach(function(g){
+    var c=el('article','guide'); c.appendChild(el('h3',null,g.title));
+    var ol=el('ol'); g.steps.forEach(function(s){ ol.appendChild(el('li',null,s)); }); c.appendChild(ol); gl.appendChild(c);
+  });
+
+  // calendar grouped by month
+  var groups={}, order=[];
+  SITE.calendar.slice().sort(function(a,b){return d(a.start)-d(b.start);}).forEach(function(c){
+    var x=d(c.start), k=x.getFullYear()+'-'+x.getMonth();
+    if(!groups[k]){ groups[k]={label:TH_MF[x.getMonth()]+' '+(x.getFullYear()+543), items:[]}; order.push(k); }
+    groups[k].items.push(c);
+  });
+  var cal=document.getElementById('cal');
+  var nowKey=today.getFullYear()*12+today.getMonth();
+  var cards=[];
+  order.forEach(function(k){
+    var p=k.split('-'), mk=(+p[0])*12+(+p[1]);
+    var m=el('div','month'); var h=el('h3',null,groups[k].label);
+    if(mk<nowKey) h.appendChild(el('span','past-label','ผ่านไปแล้ว'));
+    m.appendChild(h); cards.push({el:m, mk:mk});
+    var ul=el('ul');
+    groups[k].items.forEach(function(c){
+      var li=el('li', 't-'+c.type+(d(c.end||c.start)<today?' past':''));
+      li.appendChild(el('time',null,range(c)));
+      var t=el('span',null,c.title);
+      if(c.type==='exam') t.appendChild(el('span','tag exam','สอบ'));
+      if(c.type==='deadline') t.appendChild(el('span','tag deadline','กำหนดส่ง'));
+      if(c.type==='event') t.appendChild(el('span','tag event','กิจกรรม'));
+      if(c.attachmentUrl){ t.appendChild(document.createTextNode(' ')); t.appendChild(attachLink(c)); }
+      li.appendChild(t); ul.appendChild(li);
+    });
+    // each month shows 3 items (starting from the next upcoming one); the rest sit behind "ดูเพิ่มเติม"
+    var lis=[].slice.call(ul.children), CAP=3, card=cards[cards.length-1];
+    var first=0; while(first<lis.length && lis[first].classList.contains('past')) first++;
+    var start=Math.max(0, Math.min(first, lis.length-CAP));
+    card.expanded=false; card.apply=function(){};
+    m.appendChild(ul);
+    if(lis.length>CAP){
+      var mb=el('button','month-more'); mb.type='button';
+      card.apply=function(){
+        lis.forEach(function(li,i){ li.hidden = !card.expanded && (i<start || i>=start+CAP); });
+        mb.textContent = card.expanded ? 'ย่อ' : 'ดูเพิ่มเติม (+'+(lis.length-CAP)+')';
+        mb.setAttribute('aria-expanded', String(card.expanded));
+      };
+      mb.addEventListener('click', function(){ card.expanded=!card.expanded; card.apply(); });
+      m.appendChild(mb); card.apply();
+    }
+    cal.appendChild(m);
+  });
+  // default: this month and the next two; "show all" reveals the whole term, past months included
+  var shortList=cards.filter(function(c){ return c.mk>=nowKey; }).slice(0,3);
+  if(!shortList.length) shortList=cards.slice(-3);
+  var calBtn=document.getElementById('cal-toggle'), calNote=document.getElementById('cal-note'), showAll=false;
+  function renderCal(){
+    cards.forEach(function(c){ c.el.hidden = !showAll && shortList.indexOf(c)<0; c.expanded = showAll; c.apply(); });
+    calBtn.textContent = showAll ? 'แสดงเฉพาะช่วงนี้' : 'แสดงทั้งหมดตลอดภาคเรียน';
+    calBtn.setAttribute('aria-expanded', String(showAll));
+    var n=SITE.calendar.length;
+    calNote.textContent = showAll ? 'แสดงครบ '+n+' รายการ ('+cards.length+' เดือน)' : 'แสดง '+shortList.length+' จาก '+cards.length+' เดือน';
+  }
+  if(shortList.length===cards.length){ calBtn.parentNode.hidden=true; }
+  calBtn.addEventListener('click',function(){ showAll=!showAll; renderCal(); });
+  renderCal();
+
+  // evaluation calendar
+  var WHO={t:'ครู',s:'นักเรียน',a:'ทุกคน'};
+  var ev=document.getElementById('ev-list');
+  SITE.evalCalendar.forEach(function(c){
+    var s=d(c.start), e=d(c.end||c.start);
+    var li=el('li', e<today?'past':'');
+    li.appendChild(el('time',null,range(c)));
+    var w=el('div','what'); w.appendChild(el('span','who '+c.who,WHO[c.who])); w.appendChild(document.createTextNode(c.title)); li.appendChild(w);
+    var st;
+    if(e<today) st=el('span','st','ผ่านแล้ว');
+    else if(s<=today) st=el('span','st now','วันนี้');
+    else { var n=Math.round((s-today)/DAY); st=el('span','st'+(n<=14?' soon':''),'อีก '+n+' วัน'); }
+    if(c.attachmentUrl){ w.appendChild(document.createTextNode(' ')); w.appendChild(attachLink(c)); }
+    li.appendChild(st); ev.appendChild(li);
+  });
+
+  // rules
+  var rl=document.getElementById('rule-list');
+  SITE.rules.forEach(function(r){
+    var c=el('div','rule'); var h=el('h3',null,r.title);
+    if(r.status!=='ยืนยันแล้ว') h.appendChild(el('span','badge-wait',r.status));
+    c.appendChild(h); c.appendChild(el('p',null,r.body)); rl.appendChild(c);
+  });
+}
+
+/* Preview attachments in a popup instead of a new tab (Google Drive /preview) */
+var viewer=document.getElementById('viewer'), vFrame=document.getElementById('viewer-frame');
+function driveId(url){ var m=String(url).match(/\/d\/([\w-]{10,})/)||String(url).match(/[?&]id=([\w-]{10,})/); return m?m[1]:null; }
+function previewUrl(url){
+  // Local rebuild test fixtures open in the same dialog without calling Google Drive.
+  if(/^\/test-files\/[\w.-]+$/.test(String(url))) return url;
+  var g=String(url).match(/^https:\/\/docs\.google\.com\/(spreadsheets|document|presentation)\/d\/([\w-]{10,})/);
+  if(g) return 'https://docs.google.com/'+g[1]+'/d/'+g[2]+'/preview';
+  var id=/^https:\/\/(drive|docs)\.google\.com\//.test(String(url)) ? driveId(url) : null;
+  return id ? 'https://drive.google.com/file/d/'+id+'/preview' : null;
+}
+function openViewer(url,name){
+  var src=previewUrl(url);
+  if(!src || typeof viewer.showModal!=='function') return false;   // not a Google file or old browser: open normally
+  document.getElementById('viewer-title').textContent=name||'ไฟล์แนบ';
+  document.getElementById('viewer-open').href=url;
+  vFrame.src=src;
+  viewer.showModal();
+  return true;
+}
+function closeViewer(){ if(viewer.open) viewer.close(); }
+viewer.addEventListener('close',function(){ vFrame.src='about:blank'; });
+document.getElementById('viewer-close').addEventListener('click',closeViewer);
+viewer.addEventListener('click',function(e){ if(e.target===viewer) closeViewer(); });   // click outside the box
+
+/* Load everything from the API (Cloudflare Pages Function + D1) */
+(function(){
+  var box=document.getElementById('load-state');
+  fetch('/api/site',{headers:{accept:'application/json'}})
+    .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function(data){ box.hidden=true; renderSite(data); })
+    .catch(function(){ box.textContent='โหลดข้อมูลไม่สำเร็จ ลองรีเฟรชหน้านี้อีกครั้ง'; box.classList.add('fail'); });
+})();
+</script>
+</body>
+</html>

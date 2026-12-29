@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>วิชาการ เบ็ญจะมะมหาราช</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Thai:wght@600;700;800&family=Anuphan:wght@400;500;600&display=swap">
+<style>
+/* Layout: one full-screen picture of the school; title and a single "enter" button bottom-left; admin link tucked in the top bar */
+:root{
+  --green:#1B6B3A; --red:#C62828; --white:#FFFFFF; --ink:#16241B;
+  --wash:linear-gradient(180deg,rgb(8 36 20 / 0) 35%,rgb(8 36 20 / .78) 100%);
+  --tint:rgb(255 255 255 / 0);
+  --display:"Noto Serif Thai","Trirong",Georgia,serif;
+  --body:"Anuphan","IBM Plex Sans Thai","Leelawadee UI",Tahoma,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --wash:linear-gradient(180deg,rgb(4 14 8 / 0) 30%,rgb(4 14 8 / .85) 100%); --tint:rgb(6 18 12 / .2); --red:#E04848; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --wash:linear-gradient(180deg,rgb(4 14 8 / 0) 30%,rgb(4 14 8 / .85) 100%); --tint:rgb(6 18 12 / .2); --red:#E04848; color-scheme:dark}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:#0F1712;color:var(--white);font-family:var(--body);font-size:17px;line-height:1.7}
+:focus-visible{outline:3px solid #FFD54F;outline-offset:3px;border-radius:8px}
+
+.stage{position:relative;min-height:100%;display:flex;flex-direction:column;overflow:hidden;background:#DCEFE3}
+.photo,.art{position:absolute;inset:0;width:100%;height:100%}
+.photo{object-fit:cover;object-position:30% 50%;z-index:1}
+.stage::before{content:"";position:absolute;inset:0;background:var(--tint);z-index:2}
+.stage::after{content:"";position:absolute;inset:0;background:var(--wash),linear-gradient(90deg,rgb(8 36 20 / .5) 0%,rgb(8 36 20 / 0) 62%);z-index:2}
+
+/* iOS Glassmorphism enhancements */
+.bar{position:relative;z-index:3;display:flex;align-items:center;gap:12px;
+  margin:max(12px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));
+  padding:10px 16px;
+  border-radius:22px;
+  background:rgb(255 255 255 / .18);
+  -webkit-backdrop-filter:blur(22px) saturate(180%);
+  backdrop-filter:blur(22px) saturate(180%);
+  border:1px solid rgb(255 255 255 / .38);
+  box-shadow:0 8px 32px rgb(0 0 0 / .16), inset 0 1px 0 rgb(255 255 255 / .45)}
+.emblem{flex:none;width:46px;height:46px;border-radius:50%;border:2px dashed rgb(255 255 255 / .75);display:grid;place-items:center;font-size:.62rem;text-align:center;line-height:1.1}
+.bar b{display:block;font-family:var(--display);font-size:1.05rem}
+.bar small{display:block;font-size:.8rem;opacity:.88}
+.bar .right{margin-left:auto;display:flex;gap:8px;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:6px;font:600 .82rem var(--body);color:var(--white);text-decoration:none;
+  background:rgb(255 255 255 / .16);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);
+  border:1px solid rgb(255 255 255 / .42);border-radius:999px;padding:6px 13px;cursor:pointer;white-space:nowrap;
+  box-shadow:inset 0 1px 0 rgb(255 255 255 / .35);transition:background .2s ease,transform .18s ease}
+.chip:hover{background:rgb(255 255 255 / .3);transform:translateY(-1px)}
+.chip i{font-style:normal;font-size:1rem;line-height:1}
+
+.content{position:relative;z-index:3;flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:14px;
+  padding-block:24px 56px;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));
+  max-width:1240px;width:100%;margin:0 auto}
+.eyebrow{display:inline-block;align-self:flex-start;font-size:.88rem;font-weight:600;letter-spacing:.04em;color:#FFE28A;
+  background:rgb(0 0 0 / .22);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);
+  border:1px solid rgb(255 255 255 / .28);border-radius:999px;padding:4px 14px;
+  text-shadow:0 1px 6px rgb(0 0 0 / .4)}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(2.3rem,6vw,4.6rem);line-height:1.2;margin:0;text-wrap:balance;text-shadow:0 4px 28px rgb(0 0 0 / .45)}
+h1 span{display:block;font-size:.5em;font-weight:700;opacity:.94;margin-top:6px}
+.lead{max-width:44ch;font-size:1.08rem;opacity:.96;text-shadow:0 1px 12px rgb(0 0 0 / .42)}
+.enter{align-self:flex-start;display:inline-flex;align-items:center;gap:12px;margin-top:10px;font:600 1.12rem var(--body);color:var(--white);
+  background:linear-gradient(180deg,rgb(218 52 52 / .86),rgb(178 28 28 / .9));
+  -webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);
+  border:1px solid rgb(255 255 255 / .42);
+  text-decoration:none;padding:14px 32px;border-radius:999px;
+  box-shadow:0 14px 34px rgb(0 0 0 / .34), inset 0 1px 0 rgb(255 255 255 / .45);
+  transition:transform .2s ease,box-shadow .2s ease,filter .2s ease}
+.enter:hover{transform:translateY(-3px);filter:brightness(1.06);box-shadow:0 18px 40px rgb(0 0 0 / .4), inset 0 1px 0 rgb(255 255 255 / .6)}
+.enter svg{transition:transform .2s ease}
+.enter:hover svg{transform:translateX(4px)}
+
+@media (max-width:640px){.bar .demo{display:none}.chip span{display:none}.content{padding-block:12px 36px}}
+@media (prefers-reduced-motion:no-preference){
+  .art .cloud{animation:drift 60s linear infinite}
+  @keyframes drift{from{transform:translateX(-120px)}to{transform:translateX(120px)}}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.emblem-img{flex:none;width:52px;height:52px;object-fit:contain;filter:drop-shadow(0 2px 6px rgb(0 0 0 / .45))}
+</style>
+<script>
+/* Theme switch shared by all pages: remembers the choice in this browser */
+(function(){
+  try{ var t=localStorage.getItem('theme'); if(t==='dark'||t==='light') document.documentElement.setAttribute('data-theme',t); }catch(e){}
+  document.addEventListener('DOMContentLoaded',function(){
+    var b=document.getElementById('theme-btn'); if(!b) return;
+    function cur(){ return document.documentElement.getAttribute('data-theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'); }
+    function label(){ var d=cur()==='dark'; b.querySelector('i').textContent=d?'☀':'☾'; b.querySelector('span').textContent=d?'โหมดสว่าง':'โหมดมืด'; b.setAttribute('aria-label',d?'เปลี่ยนเป็นโหมดสว่าง':'เปลี่ยนเป็นโหมดมืด'); }
+    b.addEventListener('click',function(){ var n=cur()==='dark'?'light':'dark'; document.documentElement.setAttribute('data-theme',n); try{localStorage.setItem('theme',n);}catch(e){} label(); });
+    label();
+  });
+})();
+</script>
+</head>
+<body>
+<div class="stage">
+  <!-- Drop a real photo named school.jpg next to this page and it replaces the drawing -->
+  <img class="photo" src="school.jpg" alt="ภาพโรงเรียนเบ็ญจะมะมหาราช" onerror="this.remove()">
+  <svg class="art" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#CFE8F2"/><stop offset=".55" stop-color="#EAF5EC"/><stop offset="1" stop-color="#FFF4EC"/>
+      </linearGradient>
+      <radialGradient id="sun" cx="0.78" cy="0.32" r="0.35">
+        <stop offset="0" stop-color="#FFFFFF" stop-opacity=".95"/><stop offset=".25" stop-color="#FFE7D6" stop-opacity=".6"/><stop offset="1" stop-color="#FFE7D6" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="wall" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#F4F7F3"/><stop offset=".6" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E3EBE4"/>
+      </linearGradient>
+      <linearGradient id="roof" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#D9393A"/><stop offset="1" stop-color="#A81F22"/>
+      </linearGradient>
+      <linearGradient id="lawn" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#4E9A5E"/><stop offset="1" stop-color="#1E5E33"/>
+      </linearGradient>
+      <pattern id="win" width="56" height="86" patternUnits="userSpaceOnUse">
+        <rect x="10" y="14" width="36" height="52" rx="3" fill="#BFDCC9"/>
+        <rect x="10" y="14" width="36" height="52" rx="3" fill="none" stroke="#1B6B3A" stroke-width="3"/>
+        <path d="M28 14v52M10 40h36" stroke="#1B6B3A" stroke-width="2"/>
+      </pattern>
+    </defs>
+    <rect width="1600" height="1000" fill="url(#sky)"/>
+    <rect width="1600" height="1000" fill="url(#sun)"/>
+    <g class="cloud" fill="#FFFFFF" opacity=".85">
+      <ellipse cx="300" cy="180" rx="110" ry="26"/><ellipse cx="360" cy="165" rx="70" ry="30"/>
+      <ellipse cx="1100" cy="120" rx="130" ry="24"/><ellipse cx="1040" cy="108" rx="60" ry="24"/>
+    </g>
+    <g fill="none" stroke="#3E5A48" stroke-width="3" stroke-linecap="round" opacity=".55">
+      <path d="M520 210q10-10 20 0q10-10 20 0"/><path d="M575 240q8-8 16 0q8-8 16 0"/>
+    </g>
+    <!-- hills -->
+    <path d="M0 600C220 520 420 560 640 540s480-70 960-10V1000H0Z" fill="#A8CDB3"/>
+    <path d="M0 660C260 610 520 640 800 630s560-40 800 0V1000H0Z" fill="#7DB58C"/>
+    <!-- back trees -->
+    <g fill="#2F7A45">
+      <circle cx="240" cy="610" r="70"/><circle cx="320" cy="590" r="84"/><circle cx="1330" cy="600" r="80"/><circle cx="1420" cy="620" r="66"/>
+    </g>
+    <!-- school building -->
+    <g>
+      <rect x="360" y="470" width="880" height="270" fill="url(#wall)"/>
+      <rect x="360" y="470" width="880" height="270" fill="url(#win)" transform="translate(0 6)"/>
+      <rect x="360" y="556" width="880" height="7" fill="#1B6B3A"/>
+      <rect x="360" y="642" width="880" height="7" fill="#1B6B3A"/>
+      <polygon points="330,474 420,420 1180,420 1270,474" fill="url(#roof)"/>
+      <rect x="330" y="470" width="940" height="10" fill="#7E1416" opacity=".55"/>
+      <!-- central entrance tower -->
+      <rect x="700" y="380" width="200" height="360" fill="#FFFFFF"/>
+      <rect x="700" y="380" width="200" height="360" fill="none" stroke="#DDE6DE" stroke-width="2"/>
+      <polygon points="680,384 800,300 920,384" fill="url(#roof)"/>
+      <polygon points="740,378 800,336 860,378" fill="#1B6B3A"/>
+      <circle cx="800" cy="440" r="30" fill="#FFFFFF" stroke="#C62828" stroke-width="5"/>
+      <circle cx="800" cy="440" r="17" fill="#1B6B3A"/>
+      <rect x="742" y="500" width="116" height="10" fill="#1B6B3A"/>
+      <path d="M752 740V600a48 48 0 0 1 96 0V740Z" fill="#C62828"/>
+      <path d="M800 552V740" stroke="#8E1A1D" stroke-width="3"/>
+      <rect x="690" y="732" width="220" height="14" fill="#D7DED8"/>
+    </g>
+    <!-- flagpole with school-colour pennant -->
+    <rect x="1290" y="430" width="6" height="320" fill="#6B6F6C"/>
+    <path d="M1296 440h86v22h-86z" fill="#1B6B3A"/><path d="M1296 462h86v22h-86z" fill="#FFFFFF"/><path d="M1296 484h86v22h-86z" fill="#C62828"/>
+    <!-- lawn and path -->
+    <path d="M0 740C300 730 600 744 800 744s500-10 800-6V1000H0Z" fill="url(#lawn)"/>
+    <path d="M752 744h96l120 256H632Z" fill="#E9DCC6" opacity=".85"/>
+    <!-- front trees -->
+    <g>
+      <rect x="128" y="610" width="22" height="240" rx="8" fill="#4A3527"/>
+      <circle cx="140" cy="560" r="120" fill="#1B6B3A"/><circle cx="70" cy="630" r="80" fill="#24804A"/><circle cx="210" cy="620" r="72" fill="#155A30"/>
+      <rect x="1478" y="640" width="20" height="220" rx="8" fill="#4A3527"/>
+      <circle cx="1488" cy="590" r="110" fill="#1B6B3A"/><circle cx="1560" cy="650" r="70" fill="#24804A"/>
+    </g>
+    <!-- flower bed in school colours -->
+    <g>
+      <rect x="430" y="752" width="250" height="18" rx="9" fill="#2E7D32"/>
+      <rect x="920" y="752" width="250" height="18" rx="9" fill="#2E7D32"/>
+      <g fill="#E53935"><circle cx="450" cy="752" r="7"/><circle cx="500" cy="750" r="7"/><circle cx="550" cy="752" r="7"/><circle cx="600" cy="750" r="7"/><circle cx="650" cy="752" r="7"/>
+        <circle cx="945" cy="752" r="7"/><circle cx="995" cy="750" r="7"/><circle cx="1045" cy="752" r="7"/><circle cx="1095" cy="750" r="7"/><circle cx="1145" cy="752" r="7"/></g>
+      <g fill="#FFFFFF"><circle cx="475" cy="756" r="5"/><circle cx="525" cy="756" r="5"/><circle cx="575" cy="756" r="5"/><circle cx="625" cy="756" r="5"/>
+        <circle cx="970" cy="756" r="5"/><circle cx="1020" cy="756" r="5"/><circle cx="1070" cy="756" r="5"/><circle cx="1120" cy="756" r="5"/></g>
+    </g>
+  </svg>
+
+  <div class="bar">
+    <img class="emblem-img" src="logo.png" alt="ตราโรงเรียนเบ็ญจะมะมหาราช" onerror="this.nextElementSibling.hidden=false;this.remove()"><span class="emblem" hidden aria-hidden="true">ตรา<br>รร.</span>
+    <span><b>โรงเรียนเบ็ญจะมะมหาราช</b><small>กลุ่มบริหารวิชาการ</small></span>
+    <div class="right">
+      <span class="chip demo">หน้าตัวอย่าง (DEMO)</span>
+      <button class="chip" id="theme-btn" type="button"><i aria-hidden="true">☾</i><span>โหมดมืด</span></button>
+      <a class="chip" href="admin.html"><i aria-hidden="true">⚙</i><span>ผู้ดูแลระบบ</span></a>
+    </div>
+  </div>
+
+  <main class="content">
+    <p class="eyebrow">ภาคเรียนที่ 2 ปีการศึกษา 2569</p>
+    <h1>กลุ่มบริหารวิชาการ<span>โรงเรียนเบ็ญจะมะมหาราช</span></h1>
+    <p class="lead">แบบฟอร์ม กำหนดส่ง ปฏิทินวิชาการ และระเบียบวัดผล รวมไว้ในที่เดียว</p>
+    <a class="enter" href="academic-demo.html">เข้าสู่เว็บไซต์
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </main>
+</div>
+</body>
+</html>

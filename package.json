@@ -1,0 +1,19 @@
+{
+  "name": "benchama-academic-rebuild",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local rebuild of the Benchama academic website using recovered public assets and sanitized test data.",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler pages dev public --ip 127.0.0.1 --port 8788",
+    "fixture:build": "node scripts/build-test-fixture.mjs",
+    "test": "node tests/run-all.mjs",
+    "compare:aligned": "node scripts/compare-aligned.mjs"
+  },
+  "devDependencies": {
+    "pixelmatch": "8.0.0",
+    "playwright-core": "1.66.1",
+    "pngjs": "7.0.0",
+    "wrangler": "4.177.0"
+  }
+}

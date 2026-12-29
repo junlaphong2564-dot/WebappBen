@@ -1,0 +1,247 @@
+{
+  "generatedAtUtc": "2026-12-29T14:49:57.400Z",
+  "project": "benchama-academic-rebuild",
+  "note": "Excludes node_modules, .wrangler, and this manifest itself.",
+  "files": [
+    {
+      "file": "data/api-site.redacted.source.json",
+      "bytes": 9300,
+      "sha256": "54fe52dace697cef0a0845b388393623998bc6bb9cc2f6108660540b43a14153"
+    },
+    {
+      "file": "data/site.test.json",
+      "bytes": 9189,
+      "sha256": "3c5bad0a91618232ac2b5468c72c06d4ef40eb43057829b92cf624a93543da61"
+    },
+    {
+      "file": "docs/CONNECT-NEXT.md",
+      "bytes": 10773,
+      "sha256": "0def625065982840efdc01d830b91d38612cee09cb2420ee40ddee7cdb031b3f"
+    },
+    {
+      "file": "docs/D1-PLAN.md",
+      "bytes": 11902,
+      "sha256": "5a563f13631ba2e68137e1c19d05b1066e10f873ecdfe93b92df9adb4d282f0d"
+    },
+    {
+      "file": "docs/d1-sketch/0001_init.sql",
+      "bytes": 2921,
+      "sha256": "2cd7210fad83f6166cc54da76a850e3acd448cd122f39ae6b9ae42d19670306c"
+    },
+    {
+      "file": "evidence/api-samples/site.response.json",
+      "bytes": 9189,
+      "sha256": "3c5bad0a91618232ac2b5468c72c06d4ef40eb43057829b92cf624a93543da61"
+    },
+    {
+      "file": "evidence/api-samples/whoami.response.json",
+      "bytes": 96,
+      "sha256": "c0297e49a349191fe43d04da41aac3ddc51fd632b29b7229b2636b98603eef33"
+    },
+    {
+      "file": "evidence/ATLAS-REVIEW.md",
+      "bytes": 6743,
+      "sha256": "80b38f1b4a5025d9fe07124847263386ada895bd36edd7daa453e3769a9a1674"
+    },
+    {
+      "file": "evidence/screenshots/academic-desktop-dark-1440.png",
+      "bytes": 124403,
+      "sha256": "c767ec65f38451af48cbaf64bb268e2c641b65ee107ecd817576cb7d9a2c725d"
+    },
+    {
+      "file": "evidence/screenshots/academic-desktop-dark-1920.png",
+      "bytes": 130776,
+      "sha256": "174cf0c4c2b90f38036e66c7163f563ce0f3c99afbc922506fab60b0fa405e15"
+    },
+    {
+      "file": "evidence/screenshots/academic-desktop-light-1440.png",
+      "bytes": 123198,
+      "sha256": "011d9a3d6ba7600dfa32900192e95d305124e58b86c107ee9f2d0c948ae96e7f"
+    },
+    {
+      "file": "evidence/screenshots/academic-desktop-preview-1440.png",
+      "bytes": 135181,
+      "sha256": "b45b2d13d73caff7043da86ceed2b3515d7ec6e6d01696a65bfd9a9e9159bdce"
+    },
+    {
+      "file": "evidence/screenshots/academic-mobile-dark-390.png",
+      "bytes": 74882,
+      "sha256": "05dbf3d64a7f1abb0d5c516e5287bc1442305a2a0e2e89f867782ef68702ade2"
+    },
+    {
+      "file": "evidence/screenshots/academic-mobile-light-390.png",
+      "bytes": 74119,
+      "sha256": "31a3209ef5b88d36db05e8c232ebfc39c3e3f35fe4b1f9e37dbfc6d7855421d3"
+    },
+    {
+      "file": "evidence/screenshots/academic-mobile-preview-390.png",
+      "bytes": 35629,
+      "sha256": "aa63d8fd7d73f4d41e2983cc171874fda6159beead0e37dc00b445ca8a0323af"
+    },
+    {
+      "file": "evidence/screenshots/admin-desktop-1440.png",
+      "bytes": 38722,
+      "sha256": "d1caa7e19098ab42a8c9643eb5d6d7a5869099b025a5886bde29b794b67da0b3"
+    },
+    {
+      "file": "evidence/screenshots/admin-mobile-390.png",
+      "bytes": 31972,
+      "sha256": "9ca68465bf689303be1b51c17334340c5e6bc74bab762b0bd4c47b5e59a7ad03"
+    },
+    {
+      "file": "evidence/screenshots/home-desktop-light-1440.png",
+      "bytes": 1939018,
+      "sha256": "b46c7f759b628eeda64263653b7a4876cbca8a23dc87873041a1f6837286ad01"
+    },
+    {
+      "file": "evidence/screenshots/home-mobile-light-390.png",
+      "bytes": 516729,
+      "sha256": "44999351cb38ba56b34a5de020f349b63dcffc969b38c7e723c358e96da5d5af"
+    },
+    {
+      "file": "evidence/test-results.json",
+      "bytes": 11358,
+      "sha256": "e121e7470bad1b04cbb32bb1d8a76ef78a19c534af99f18bad9ae9947cb27181"
+    },
+    {
+      "file": "evidence/visual-comparison/academic-desktop-dark-aligned-1905.png",
+      "bytes": 130851,
+      "sha256": "e73dd0ff5ee8fa4f5aeca1f2ba74d2d1975d017cfbf4a80aab5ced4678f23164"
+    },
+    {
+      "file": "evidence/visual-comparison/comparison-aligned.json",
+      "bytes": 555,
+      "sha256": "a6e6201ac679eb52a6a312041d290a5422d6e323b72fbe9242bbbdb32128a341"
+    },
+    {
+      "file": "evidence/visual-comparison/comparison.json",
+      "bytes": 490,
+      "sha256": "b91c27d0130162fa738dcdcd0f82bb607d0496f1794f0f631435bee2855d457d"
+    },
+    {
+      "file": "evidence/visual-comparison/portal-before-after.png",
+      "bytes": 172111,
+      "sha256": "da355a94b7e93528d3418984a143a388c6838948f18fc1c0e9c8cf961f8b257f"
+    },
+    {
+      "file": "evidence/visual-comparison/portal-diff-aligned.png",
+      "bytes": 125503,
+      "sha256": "cabcab68f34c0d75833918b62890609aeffec14db422982d627d4ecf3e0d6220"
+    },
+    {
+      "file": "evidence/visual-comparison/portal-diff.png",
+      "bytes": 122531,
+      "sha256": "5afcd320ea6e246ef99407d3a4f5079dfe32f4afd32b6d468dee8981bedc23bc"
+    },
+    {
+      "file": "functions/api/admin/whoami.js",
+      "bytes": 638,
+      "sha256": "52b6325d6d90014e5cb6639c6625a1894e30eeecbb4f9657442af32025a90d2c"
+    },
+    {
+      "file": "functions/api/site.js",
+      "bytes": 627,
+      "sha256": "097095b66e30b3fb1538e585c891848af3011c4ab36841f4da8d460609471751"
+    },
+    {
+      "file": ".gitignore",
+      "bytes": 53,
+      "sha256": "c50fc422b7d28f59691c530fb9678145b4013f6b6e571071dc5676367158bea0"
+    },
+    {
+      "file": "package.json",
+      "bytes": 604,
+      "sha256": "0f1d538126bf5aa31ace5bf25f361a9435d1b6bab593ea81e80c95e91c94260e"
+    },
+    {
+      "file": "package-lock.json",
+      "bytes": 55257,
+      "sha256": "59c793afd91bab06b88046ae1c674a505763b992a725cc6849e2ab69b0a96108"
+    },
+    {
+      "file": "public/academic-demo.html",
+      "bytes": 44709,
+      "sha256": "822f61e367d3102369f73236c5f60e63739622598094e5d6b040d45e40df727f"
+    },
+    {
+      "file": "public/admin.html",
+      "bytes": 33007,
+      "sha256": "12bdf57fa2583610d0d784e6325633a473d5ef9928656abda4a35d7c0448fb8a"
+    },
+    {
+      "file": "public/index.html",
+      "bytes": 13507,
+      "sha256": "48718febb1bedbc9488529d56ae579c1213316fbd3ccc38a0b37f8458d4219ac"
+    },
+    {
+      "file": "public/logo.png",
+      "bytes": 55161,
+      "sha256": "0e098f7402089029813e8242da63c4ceddc26b83cd290798ff7b5baedc2f800c"
+    },
+    {
+      "file": "public/school.jpg",
+      "bytes": 480170,
+      "sha256": "c641f3823fe2a4f1eaaa6458d91181793f0092121ee8d18223c2dbab07df1802"
+    },
+    {
+      "file": "public/test-files/announcement-sample.svg",
+      "bytes": 2789,
+      "sha256": "7972c9593773807752143264ef31a1d16bf38d0c534f8bfb40d588bcc4b98d8b"
+    },
+    {
+      "file": "public/test-files/document-15.pdf",
+      "bytes": 1251,
+      "sha256": "41156c332447823c0da6f8e220b6597953b885ec80244e22a0d7e9d7cdb44e1b"
+    },
+    {
+      "file": "public/test-files/document-17.pdf",
+      "bytes": 1251,
+      "sha256": "8561950b92ba61d7ee23c0a911aa146d59c8863fade08b31d1867998365d48ca"
+    },
+    {
+      "file": "public/test-files/document-18.pdf",
+      "bytes": 1251,
+      "sha256": "365211044ba4470dda2bdc5ab1a4af7ae9bf6b08c47bc0ffe61f47591c121a24"
+    },
+    {
+      "file": "public/test-files/document-19.pdf",
+      "bytes": 1253,
+      "sha256": "6f9c82c18a54e31a8b51a1ffcdfa74374abba51678bdf264a8a234997102916a"
+    },
+    {
+      "file": "public/test-files/timetable-study.pdf",
+      "bytes": 1264,
+      "sha256": "38e82666dc09126316231f8b28c5edb5f04a6b0e57a2df56c4ab20b519889cc1"
+    },
+    {
+      "file": "public/test-files/timetable-teach.pdf",
+      "bytes": 1267,
+      "sha256": "a2f265b26953e6f402adab2ffd2678d270b3dadd2844a5a5fc118325ae52c5c9"
+    },
+    {
+      "file": "README.md",
+      "bytes": 13594,
+      "sha256": "62f369b0b3774e24657da5edc72cb275ba2b2027852279c7c3741bec404201a5"
+    },
+    {
+      "file": "scripts/build-test-fixture.mjs",
+      "bytes": 7183,
+      "sha256": "7f1772953c7af6ae5555ab0321ac6a8755702ccc1cf08910f44ca5b005233060"
+    },
+    {
+      "file": "scripts/compare-aligned.mjs",
+      "bytes": 3474,
+      "sha256": "eb71817f0d75b60dc3b99840e30c57f90cc37b899271da5d44fb3e3c96f807b1"
+    },
+    {
+      "file": "tests/run-all.mjs",
+      "bytes": 33714,
+      "sha256": "fe8a490d882f0f7cda6832231206b73a70086cca28504773b6884d16a44b3632"
+    },
+    {
+      "file": "wrangler.toml",
+      "bytes": 105,
+      "sha256": "a6fef4d4ea45d06904dd6297b59b1ab1d3bf892fbdc8c51345bb9083eeaa3de4"
+    }
+  ]
+}

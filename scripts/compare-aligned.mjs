@@ -1,0 +1,40 @@
+﻿import fs from "node:fs";
+import path from "node:path";
+import { spawn, spawnSync } from "node:child_process";
+import { chromium } from "playwright-core";
+import pixelmatch from "pixelmatch";
+import pngjs from "pngjs";
+const { PNG } = pngjs;
+const root = process.cwd();
+const parent = path.dirname(root);
+const beforePath = path.join(parent, "evidence", "benchama-audit-2026-12-29", "screenshots", "portal.png");
+const outDir = path.join(root, "evidence", "visual-comparison");
+const afterPath = path.join(outDir, "academic-desktop-dark-aligned-1905.png");
+const server = spawn(process.execPath, [path.join(root, "node_modules", "wrangler", "bin", "wrangler.js"), "pages", "dev", "public", "--ip", "127.0.0.1", "--port", "8788", "--show-interactive-dev-session=false"], { cwd: root, env: { ...process.env, WRANGLER_HIDE_BANNER: "true", WRANGLER_SEND_METRICS: "false", NO_COLOR: "1" }, stdio: "ignore", windowsHide: true });
+const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+let browser;
+try {
+  let ready = false;
+  for (let i = 0; i < 80; i++) { try { const r = await fetch("http://127.0.0.1:8788/api/site"); if (r.ok) { ready = true; break; } } catch {} await sleep(500); }
+  if (!ready) throw new Error("server not ready");
+  browser = await chromium.launch({ executablePath: "C:/Program Files/Google/Chrome/Application/chrome.exe", headless: true });
+  const context = await browser.newContext({ viewport: { width: 1905, height: 947 }, screen: { width: 1920, height: 947 }, colorScheme: "dark", deviceScaleFactor: 1, locale: "th-TH" });
+  const page = await context.newPage();
+  await page.goto("http://127.0.0.1:8788/academic-demo", { waitUntil: "domcontentloaded" });
+  await page.waitForFunction(() => document.querySelectorAll("#files .file").length === 4 && document.getElementById("load-state")?.hidden === true);
+  await page.evaluate(() => document.fonts.ready.then(() => true));
+  await page.waitForTimeout(200);
+  await page.screenshot({ path: afterPath });
+  await context.close();
+  const fullBefore = PNG.sync.read(fs.readFileSync(beforePath));
+  const after = PNG.sync.read(fs.readFileSync(afterPath));
+  const before = new PNG({ width: 1905, height: 947 });
+  PNG.bitblt(fullBefore, before, 0, 0, 1905, 947, 0, 0);
+  if (after.width !== before.width || after.height !== before.height) throw new Error("size mismatch");
+  const diff = new PNG({ width: 1905, height: 947 });
+  const n = pixelmatch(before.data, after.data, diff.data, 1905, 947, { threshold: 0.15, includeAA: false });
+  fs.writeFileSync(path.join(outDir, "portal-diff-aligned.png"), PNG.sync.write(diff));
+  const result = { beforeSource: "../evidence/benchama-audit-2026-12-29/screenshots/portal.png", beforeCrop: { x: 0, y: 0, width: 1905, height: 947, note: "Reference screenshot has a 15 px classic scrollbar; crop excludes it so the layout viewport is 1905 px wide on both sides." }, after: "evidence/visual-comparison/academic-desktop-dark-aligned-1905.png", afterViewport: { width: 1905, height: 947 }, totalPixels: 1905 * 947, differentPixels: n, percentDifferent: Number((n / (1905 * 947) * 100).toFixed(4)), threshold: 0.15 };
+  fs.writeFileSync(path.join(outDir, "comparison-aligned.json"), JSON.stringify(result, null, 2) + "\n");
+  console.log(JSON.stringify(result, null, 2));
+} finally { if (browser) await browser.close().catch(() => {}); if (server.exitCode === null) spawnSync("taskkill.exe", ["/PID", String(server.pid), "/T", "/F"], { stdio: "ignore" }); }

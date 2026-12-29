@@ -1,0 +1,69 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Length 600 >>
+stream
+q
+0.106 0.420 0.227 rg
+0 748 595 94 re f
+0.776 0.157 0.157 rg
+0 738 595 10 re f
+Q
+BT
+/F1 22 Tf
+0.95 0.95 0.95 rg
+50 792 Td
+(TEST DOCUMENT #18) Tj
+ET
+BT
+/F2 18 Tf
+0.11 0.14 0.11 rg
+56 660 Td
+(BENCHAMA ACADEMIC REBUILD) Tj
+/F1 13 Tf
+0 -34 Td
+(Form placeholder for "?????" / "PDF") Tj
+0 -28 Td
+(This file is a local UI test fixture. It is not an official school document.) Tj
+0 -28 Td
+(No personal data is stored in this PDF.) Tj
+ET
+0.106 0.420 0.227 RG
+1 w
+56 540 483 56 re S
+BT
+/F1 11 Tf
+0.106 0.420 0.227 rg
+70 562 Td
+(LOCAL TEST FILE ONLY - SAFE TO REPLACE WITH AUTHORISED DRIVE CONTENT LATER) Tj
+ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000000321 00000 n 
+0000000396 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+1047
+%%EOF

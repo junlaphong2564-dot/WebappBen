@@ -1,0 +1,19 @@
+{
+  "beforeSource": "../evidence/benchama-audit-2026-12-29/screenshots/portal.png",
+  "beforeCrop": {
+    "x": 0,
+    "y": 0,
+    "width": 1905,
+    "height": 947,
+    "note": "Reference screenshot has a 15 px classic scrollbar; crop excludes it so the layout viewport is 1905 px wide on both sides."
+  },
+  "after": "evidence/visual-comparison/academic-desktop-dark-aligned-1905.png",
+  "afterViewport": {
+    "width": 1905,
+    "height": 947
+  },
+  "totalPixels": 1804035,
+  "differentPixels": 62593,
+  "percentDifferent": 3.4696,
+  "threshold": 0.15
+}

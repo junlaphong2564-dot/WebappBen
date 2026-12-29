@@ -1,0 +1,406 @@
+{
+  "generatedAtUtc": "2026-12-29T14:56:37.179Z",
+  "localUrl": "http://127.0.0.1:8788",
+  "runtime": {
+    "node": "v24.14.0",
+    "wrangler": "4.177.0 (package-lock)",
+    "browser": "Chromium 159.0.8154.113 via playwright-core 1.66.1",
+    "browserMode": "system Chrome/Edge, headless"
+  },
+  "originalEvidence": "../evidence/benchama-audit-2026-12-29",
+  "summary": {
+    "total": 38,
+    "passed": 37,
+    "failed": 1
+  },
+  "results": [
+    {
+      "name": "route: /, /academic-demo, /admin all return 200",
+      "ok": true,
+      "details": "3 routes"
+    },
+    {
+      "name": "clean URL redirects match old site behavior",
+      "ok": true,
+      "details": {
+        "/index.html": {
+          "status": 308,
+          "location": "/"
+        },
+        "/academic-demo.html": {
+          "status": 308,
+          "location": "/academic-demo"
+        },
+        "/admin.html": {
+          "status": 308,
+          "location": "/admin"
+        }
+      }
+    },
+    {
+      "name": "GET /api/site returns the full test fixture and expected schema",
+      "ok": true,
+      "details": {
+        "bytes": 7359,
+        "counts": {
+          "announcements": 3,
+          "calendar": 14,
+          "docs": 4
+        }
+      }
+    },
+    {
+      "name": "HEAD /api/site is supported without a body",
+      "ok": true,
+      "details": "HEAD 200"
+    },
+    {
+      "name": "POST /api/site is rejected with 405",
+      "ok": true,
+      "details": {
+        "error": "Method Not Allowed"
+      }
+    },
+    {
+      "name": "GET /api/admin/whoami is always logged out (401 JSON, no store)",
+      "ok": true,
+      "details": {
+        "error": "ต้องเข้าสู่ระบบผู้ดูแลก่อน"
+      }
+    },
+    {
+      "name": "whoami ignores a fake cookie and never sets a session",
+      "ok": true,
+      "details": {
+        "status": 401,
+        "setCookie": null
+      }
+    },
+    {
+      "name": "no login or admin write endpoints exist in this test build",
+      "ok": true,
+      "details": [
+        {
+          "method": "POST",
+          "route": "/api/login",
+          "status": 405
+        },
+        {
+          "method": "POST",
+          "route": "/api/admin/upload-ticket",
+          "status": 405
+        },
+        {
+          "method": "POST",
+          "route": "/api/admin/announcements",
+          "status": 405
+        },
+        {
+          "method": "PUT",
+          "route": "/api/admin/settings",
+          "status": 405
+        }
+      ]
+    },
+    {
+      "name": "all test attachment URLs return local test resources",
+      "ok": true,
+      "details": [
+        {
+          "url": "/test-files/timetable-teach.pdf",
+          "status": 200,
+          "bytes": 1267
+        },
+        {
+          "url": "/test-files/timetable-study.pdf",
+          "status": 200,
+          "bytes": 1264
+        },
+        {
+          "url": "/test-files/announcement-sample.svg",
+          "status": 200,
+          "bytes": 2789
+        },
+        {
+          "url": "/test-files/document-19.pdf",
+          "status": 200,
+          "bytes": 1253
+        },
+        {
+          "url": "/test-files/document-18.pdf",
+          "status": 200,
+          "bytes": 1251
+        },
+        {
+          "url": "/test-files/document-17.pdf",
+          "status": 200,
+          "bytes": 1251
+        },
+        {
+          "url": "/test-files/document-15.pdf",
+          "status": 200,
+          "bytes": 1251
+        }
+      ]
+    },
+    {
+      "name": "recovered frontend is unchanged except one local preview branch",
+      "ok": false,
+      "error": "index.html SHA-256: expected \"48718febb1bedbc9488529d56ae579c1213316fbd3ccc38a0b37f8458d4219ac\", got \"088cd9df752704984e2f89141a95c5e49e8b9d788edb66b4cf4ca73fdd9348b4\""
+    },
+    {
+      "name": "test fixture source keeps public snapshot counts and contains no live URLs",
+      "ok": true,
+      "details": "counts preserved"
+    },
+    {
+      "name": "desktop-1440-light: home loads with original title, controls, and desktop/mobile fit",
+      "ok": true,
+      "details": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "photoLoaded": true,
+        "logoLoaded": true
+      }
+    },
+    {
+      "name": "desktop-1440-light: home theme toggles and persists in localStorage",
+      "ok": true,
+      "details": {
+        "before": {
+          "theme": null,
+          "label": "โหมดมืด"
+        },
+        "after": "dark persisted, then restored light"
+      }
+    },
+    {
+      "name": "desktop-1440-light: entering the site follows the original link to /academic-demo",
+      "ok": true,
+      "details": "http://127.0.0.1:8788/academic-demo"
+    },
+    {
+      "name": "desktop-1440-light: academic page shows all original sections with fixture data",
+      "ok": true,
+      "details": {
+        "overflow": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440
+        },
+        "notices": 3,
+        "documents": 4,
+        "calendarNote": "แสดง 1 จาก 2 เดือน"
+      }
+    },
+    {
+      "name": "desktop-1440-light: document filter and search work",
+      "ok": true,
+      "details": {
+        "pdf": 3,
+        "search": 1,
+        "reset": 4
+      }
+    },
+    {
+      "name": "desktop-1440-light: calendar expands to the full term and collapses again",
+      "ok": true,
+      "details": {
+        "initial": "แสดง 1 จาก 2 เดือน",
+        "expanded": "14 items / 2 months"
+      }
+    },
+    {
+      "name": "desktop-1440-light: local attachment preview opens in the original dialog and loads test SVG",
+      "ok": true,
+      "details": {
+        "iframe": "/test-files/announcement-sample.svg",
+        "loaded": true
+      }
+    },
+    {
+      "name": "desktop-1440-light: timetable button also uses local test preview",
+      "ok": true,
+      "details": {
+        "iframe": "/test-files/timetable-teach.pdf"
+      }
+    },
+    {
+      "name": "desktop-1440-light: document links point only to local fixture PDFs and return 200",
+      "ok": true,
+      "details": [
+        "/test-files/document-19.pdf",
+        "/test-files/document-18.pdf",
+        "/test-files/document-17.pdf",
+        "/test-files/document-15.pdf"
+      ]
+    },
+    {
+      "name": "desktop-1440-light: theme toggle changes academic page and persists after reload",
+      "ok": true,
+      "details": {
+        "persisted": "dark",
+        "restored": "light"
+      }
+    },
+    {
+      "name": "desktop-1440-light: admin stays logged out behind whoami 401 and shows original login form",
+      "ok": true,
+      "details": {
+        "whoamiStatus": 401,
+        "panelHidden": true,
+        "loginVisible": true
+      }
+    },
+    {
+      "name": "desktop-1440-light: no page errors, local failed requests, or calls to the real website/Drive",
+      "ok": true,
+      "details": {
+        "pageErrors": 0,
+        "failedLocal": 0,
+        "blockedExternal": 0,
+        "consoleErrorsObserved": 1
+      }
+    },
+    {
+      "name": "mobile-390-light: home loads with original title, controls, and desktop/mobile fit",
+      "ok": true,
+      "details": {
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "photoLoaded": true,
+        "logoLoaded": true
+      }
+    },
+    {
+      "name": "mobile-390-light: home theme toggles and persists in localStorage",
+      "ok": true,
+      "details": {
+        "before": {
+          "theme": null,
+          "label": "โหมดมืด"
+        },
+        "after": "dark persisted, then restored light"
+      }
+    },
+    {
+      "name": "mobile-390-light: entering the site follows the original link to /academic-demo",
+      "ok": true,
+      "details": "http://127.0.0.1:8788/academic-demo"
+    },
+    {
+      "name": "mobile-390-light: academic page shows all original sections with fixture data",
+      "ok": true,
+      "details": {
+        "overflow": {
+          "scrollWidth": 390,
+          "clientWidth": 390
+        },
+        "notices": 3,
+        "documents": 4,
+        "calendarNote": "แสดง 1 จาก 2 เดือน"
+      }
+    },
+    {
+      "name": "mobile-390-light: document filter and search work",
+      "ok": true,
+      "details": {
+        "pdf": 3,
+        "search": 1,
+        "reset": 4
+      }
+    },
+    {
+      "name": "mobile-390-light: calendar expands to the full term and collapses again",
+      "ok": true,
+      "details": {
+        "initial": "แสดง 1 จาก 2 เดือน",
+        "expanded": "14 items / 2 months"
+      }
+    },
+    {
+      "name": "mobile-390-light: local attachment preview opens in the original dialog and loads test SVG",
+      "ok": true,
+      "details": {
+        "iframe": "/test-files/announcement-sample.svg",
+        "loaded": true
+      }
+    },
+    {
+      "name": "mobile-390-light: timetable button also uses local test preview",
+      "ok": true,
+      "details": {
+        "iframe": "/test-files/timetable-teach.pdf"
+      }
+    },
+    {
+      "name": "mobile-390-light: document links point only to local fixture PDFs and return 200",
+      "ok": true,
+      "details": [
+        "/test-files/document-19.pdf",
+        "/test-files/document-18.pdf",
+        "/test-files/document-17.pdf",
+        "/test-files/document-15.pdf"
+      ]
+    },
+    {
+      "name": "mobile-390-light: theme toggle changes academic page and persists after reload",
+      "ok": true,
+      "details": {
+        "persisted": "dark",
+        "restored": "light"
+      }
+    },
+    {
+      "name": "mobile-390-light: admin stays logged out behind whoami 401 and shows original login form",
+      "ok": true,
+      "details": {
+        "whoamiStatus": 401,
+        "panelHidden": true,
+        "loginVisible": true
+      }
+    },
+    {
+      "name": "mobile-390-light: no page errors, local failed requests, or calls to the real website/Drive",
+      "ok": true,
+      "details": {
+        "pageErrors": 0,
+        "failedLocal": 0,
+        "blockedExternal": 0,
+        "consoleErrorsObserved": 1
+      }
+    },
+    {
+      "name": "original-viewport capture has no errors or live-site calls",
+      "ok": true,
+      "details": "clean"
+    },
+    {
+      "name": "before/after screenshots have identical dimensions",
+      "ok": true,
+      "details": {
+        "width": 1920,
+        "height": 947
+      }
+    },
+    {
+      "name": "before/after visual comparison generated",
+      "ok": true,
+      "details": {
+        "before": "../evidence/benchama-audit-2026-12-29/screenshots/portal.png",
+        "after": "evidence/screenshots/academic-desktop-dark-1920.png",
+        "viewport": {
+          "width": 1920,
+          "height": 947
+        },
+        "colorScheme": "dark",
+        "width": 1920,
+        "height": 947,
+        "totalPixels": 1818240,
+        "differentPixels": 114116,
+        "threshold": 0.15,
+        "percentDifferent": 6.2762,
+        "note": "Pixelmatch ignores anti-aliased edge pixels; both captures use the same public data snapshot and system date."
+      }
+    }
+  ]
+}

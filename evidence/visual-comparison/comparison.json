@@ -1,0 +1,16 @@
+{
+  "before": "../evidence/benchama-audit-2026-12-29/screenshots/portal.png",
+  "after": "evidence/screenshots/academic-desktop-dark-1920.png",
+  "viewport": {
+    "width": 1920,
+    "height": 947
+  },
+  "colorScheme": "dark",
+  "width": 1920,
+  "height": 947,
+  "totalPixels": 1818240,
+  "differentPixels": 114116,
+  "threshold": 0.15,
+  "percentDifferent": 6.2762,
+  "note": "Pixelmatch ignores anti-aliased edge pixels; both captures use the same public data snapshot and system date."
+}

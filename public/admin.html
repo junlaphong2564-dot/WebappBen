@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ผู้ดูแล วิชาการ เบ็ญจะมะ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Thai:wght@600;700;800&family=Anuphan:wght@400;500;600&display=swap">
+<style>
+/* Layout: admin desk behind Cloudflare Access: four tabs, each a form beside the live list from the database */
+:root{
+  --paper:#FBF8F3; --paper-2:#F3EDE2; --ink:#1D1A16; --ink-soft:#5B544A;
+  --accent:#C62828; --accent-ink:#FFFFFF; --plum:#1B6B3A; --rule:#E4DCCD; --card:#FFFFFF;
+  --ok-bg:#E2F1E6; --ok-ink:#155A30;
+  --gold:#875C08; --pink:#B23A6E; --blue:#2A64A8;
+  --display:"Noto Serif Thai","Trirong",Georgia,serif;
+  --body:"Anuphan","IBM Plex Sans Thai","Leelawadee UI",Tahoma,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#141311; --paper-2:#1C1A17; --ink:#F3EEE6; --ink-soft:#BDB4A6;
+  --accent:#FF7A70; --accent-ink:#141311; --plum:#6FD08F; --rule:#36322B; --card:#221F1B;
+  --ok-bg:#1E3326; --ok-ink:#9FE0B2;
+  --gold:#F0C15A; --pink:#F49BBB; --blue:#7FB2F0; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#141311; --paper-2:#1C1A17; --ink:#F3EEE6; --ink-soft:#BDB4A6;
+  --accent:#FF7A70; --accent-ink:#141311; --plum:#6FD08F; --rule:#36322B; --card:#221F1B;
+  --ok-bg:#1E3326; --ok-ink:#9FE0B2;
+  --gold:#F0C15A; --pink:#F49BBB; --blue:#7FB2F0; color-scheme:dark}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.7}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);line-height:1.4;margin:0}
+p{margin:0}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+
+header{border-bottom:1px solid var(--rule);background:var(--paper)}
+.nav{display:flex;align-items:center;gap:12px;padding-block:12px}
+.logo{width:40px;height:40px;object-fit:contain;flex:none}
+.nav b{font-family:var(--display);color:var(--plum);font-size:1.05rem}
+.nav small{display:block;font-size:.78rem;color:var(--ink-soft)}
+.nav .right{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
+.who{font-size:.82rem;color:var(--ink-soft)}
+.pill-btn{display:inline-flex;align-items:center;gap:6px;font:600 .85rem var(--body);color:var(--ink);background:var(--card);border:1.5px solid var(--rule);border-radius:999px;padding:5px 12px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.pill-btn:hover{border-color:var(--plum)}
+.pill-btn i{font-style:normal}
+@media (max-width:620px){.pill-btn span,.who{display:none}}
+
+label{display:grid;gap:5px;font-weight:500;font-size:.93rem}
+input,select{font:inherit;font-size:1rem;color:var(--ink);background:var(--paper);border:1.5px solid var(--rule);border-radius:10px;padding:9px 12px;width:100%}
+input:focus,select:focus{outline:none;border-color:var(--plum)}
+.btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;font:600 1rem var(--body);padding:10px 22px;border-radius:999px;cursor:pointer;border:2px solid var(--accent);background:var(--accent);color:var(--accent-ink)}
+.btn[disabled]{opacity:.6;cursor:wait}
+.note-sm{font-size:.8rem;color:var(--ink-soft);margin-top:-6px}
+input[type=file]{padding:7px;background:var(--card)}
+.err{font-size:.88rem;color:var(--accent);min-height:1.2em}
+.ok{background:var(--ok-bg);color:var(--ok-ink);font-size:.9rem;padding:8px 12px;border-radius:10px}
+
+.login{max-width:420px;margin:56px auto;background:var(--card);border:1px solid var(--rule);border-radius:18px;padding:28px 26px;display:grid;gap:14px}
+.login h1{font-size:1.5rem}
+.login .sub,.login .hint{font-size:.9rem;color:var(--ink-soft)}
+.login .sub{margin-top:-6px}
+.login .hint{font-size:.8rem;line-height:1.55}
+.panel{padding-block:28px 56px}
+.panel-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px;margin-bottom:18px}
+.panel-head h1{font-size:clamp(1.5rem,3vw,2rem)}
+.panel-head p{color:var(--ink-soft);font-size:.92rem;max-width:46ch}
+.state{padding:14px;border:1px dashed var(--rule);border-radius:12px;color:var(--ink-soft);text-align:center;margin-bottom:16px}
+.state.fail{color:var(--accent);border-color:var(--accent)}
+.tabs{display:flex;gap:6px;border-bottom:1px solid var(--rule);margin-bottom:20px;overflow-x:auto}
+.tabs button{font:600 .95rem var(--body);color:var(--ink-soft);background:none;border:0;border-bottom:3px solid transparent;padding:10px 14px;cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected="true"]{color:var(--plum);border-bottom-color:var(--plum)}
+#tab-announcements[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+#tab-calendar[aria-selected="true"]{color:var(--blue);border-bottom-color:var(--blue)}
+#tab-evalCalendar[aria-selected="true"]{color:var(--gold);border-bottom-color:var(--gold)}
+#tab-documents[aria-selected="true"]{color:var(--plum);border-bottom-color:var(--plum)}
+#tab-timetable[aria-selected="true"]{color:var(--pink);border-bottom-color:var(--pink)}
+.tabs .n{display:inline-block;min-width:20px;margin-left:6px;font-size:.72rem;padding:0 6px;border-radius:999px;background:var(--paper-2);color:var(--ink)}
+.grid{display:grid;grid-template-columns:1fr 1.1fr;gap:24px;align-items:start}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:20px;display:grid;gap:12px;min-width:0}
+.card h2{font-size:1.15rem}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.items{list-style:none;margin:0;padding:0;display:grid;gap:8px;max-height:560px;overflow:auto}
+.items li{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:start;border:1px solid var(--rule);border-radius:10px;padding:10px 12px;background:var(--paper)}
+.items li.empty{border:0;background:none;color:var(--ink-soft);font-size:.9rem;display:block}
+.items b{display:block;font-weight:600;line-height:1.45}
+.items span{font-size:.82rem;color:var(--ink-soft)}
+.acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.del{font:600 .8rem var(--body);color:var(--accent);background:none;border:1px solid var(--accent);border-radius:999px;padding:2px 10px;cursor:pointer;white-space:nowrap}
+.del.sure{background:var(--accent);color:var(--accent-ink)}
+.cancel{font:600 .8rem var(--body);color:var(--ink-soft);background:none;border:1px solid var(--rule);border-radius:999px;padding:2px 10px;cursor:pointer}
+@media (max-width:820px){.grid{grid-template-columns:1fr}}
+@media (max-width:480px){.row2{grid-template-columns:1fr}}
+
+/* === iOS Frosted Glass (Liquid Glass) Theme Layer === */
+:root{
+  --glass-bg:rgba(255,255,255,0.66);
+  --glass-bg-strong:rgba(255,255,255,0.82);
+  --glass-border:rgba(255,255,255,0.8);
+  --glass-highlight:inset 0 1px 0 rgba(255,255,255,0.92);
+  --glass-shadow:0 12px 32px rgba(24,28,24,0.08), 0 2px 8px rgba(24,28,24,0.04);
+  --glass-blur:blur(22px) saturate(180%);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --glass-bg:rgba(36,34,30,0.64);
+  --glass-bg-strong:rgba(42,39,34,0.8);
+  --glass-border:rgba(255,255,255,0.14);
+  --glass-highlight:inset 0 1px 0 rgba(255,255,255,0.16);
+  --glass-shadow:0 14px 36px rgba(0,0,0,0.36), 0 2px 8px rgba(0,0,0,0.2);
+}}
+:root[data-theme="dark"]{
+  --glass-bg:rgba(36,34,30,0.64);
+  --glass-bg-strong:rgba(42,39,34,0.8);
+  --glass-border:rgba(255,255,255,0.14);
+  --glass-highlight:inset 0 1px 0 rgba(255,255,255,0.16);
+  --glass-shadow:0 14px 36px rgba(0,0,0,0.36), 0 2px 8px rgba(0,0,0,0.2);
+}
+body{
+  min-height:100vh;
+  background:
+    radial-gradient(circle at 15% 15%, rgba(27,107,58,0.15), transparent 42%),
+    radial-gradient(circle at 85% 10%, rgba(42,100,168,0.14), transparent 38%),
+    radial-gradient(circle at 80% 80%, rgba(178,58,110,0.11), transparent 42%),
+    var(--paper);
+  background-attachment:fixed;
+}
+header{
+  position:sticky;top:0;z-index:10;
+  background:var(--glass-bg-strong);
+  -webkit-backdrop-filter:var(--glass-blur);
+  backdrop-filter:var(--glass-blur);
+  border-bottom:1px solid var(--glass-border);
+  box-shadow:0 4px 20px rgba(0,0,0,0.06), var(--glass-highlight);
+}
+.login,.card{
+  background:var(--glass-bg);
+  -webkit-backdrop-filter:var(--glass-blur);
+  backdrop-filter:var(--glass-blur);
+  border:1px solid var(--glass-border);
+  border-radius:24px;
+  box-shadow:var(--glass-shadow), var(--glass-highlight);
+}
+.pill-btn{
+  background:var(--glass-bg);
+  -webkit-backdrop-filter:blur(16px) saturate(180%);
+  backdrop-filter:blur(16px) saturate(180%);
+  border:1px solid var(--glass-border);
+  box-shadow:0 4px 12px rgba(0,0,0,0.06), var(--glass-highlight);
+  transition:transform .18s ease,box-shadow .18s ease;
+}
+.pill-btn:hover{transform:translateY(-1px);box-shadow:0 8px 18px rgba(0,0,0,0.10), var(--glass-highlight)}
+input,select{
+  background:var(--glass-bg-strong);
+  border:1px solid var(--glass-border);
+  border-radius:14px;
+  box-shadow:inset 0 1px 2px rgba(0,0,0,0.04);
+}
+.btn{
+  border:1px solid rgba(255,255,255,0.38);
+  box-shadow:0 8px 22px color-mix(in srgb,var(--accent) 30%,transparent), inset 0 1px 0 rgba(255,255,255,0.38);
+  transition:transform .18s ease,filter .18s ease;
+}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.05)}
+.tabs{
+  background:var(--glass-bg);
+  -webkit-backdrop-filter:blur(16px) saturate(170%);
+  backdrop-filter:blur(16px) saturate(170%);
+  border:1px solid var(--glass-border);
+  border-radius:18px;
+  padding:4px;
+}
+.items li{
+  background:var(--glass-bg-strong);
+  border:1px solid var(--glass-border);
+  border-radius:14px;
+}
+</style>
+<script>
+(function(){
+  try{ var t=localStorage.getItem('theme'); if(t==='dark'||t==='light') document.documentElement.setAttribute('data-theme',t); }catch(e){}
+  document.addEventListener('DOMContentLoaded',function(){
+    var b=document.getElementById('theme-btn'); if(!b) return;
+    function cur(){ return document.documentElement.getAttribute('data-theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'); }
+    function label(){ var d=cur()==='dark'; b.querySelector('i').textContent=d?'☀':'☾'; b.querySelector('span').textContent=d?'โหมดสว่าง':'โหมดมืด'; b.setAttribute('aria-label',d?'เปลี่ยนเป็นโหมดสว่าง':'เปลี่ยนเป็นโหมดมืด'); }
+    b.addEventListener('click',function(){ var n=cur()==='dark'?'light':'dark'; document.documentElement.setAttribute('data-theme',n); try{localStorage.setItem('theme',n);}catch(e){} label(); });
+    label();
+  });
+})();
+</script>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <img class="logo" src="logo.png" alt="" onerror="this.remove()">
+    <div><b>ผู้ดูแลระบบ</b><small>กลุ่มบริหารวิชาการ โรงเรียนเบ็ญจะมะมหาราช</small></div>
+    <div class="right">
+      <span class="who" id="who"></span>
+      <button class="pill-btn" id="theme-btn" type="button"><i aria-hidden="true">☾</i><span>โหมดมืด</span></button>
+      <a class="pill-btn" href="academic-demo.html"><i aria-hidden="true">↗</i><span>ดูหน้าเว็บ</span></a>
+      <button class="pill-btn" id="logout" type="button" hidden><i aria-hidden="true">⎋</i><span>ออกจากระบบ</span></button>
+    </div>
+  </div>
+</header>
+
+<form class="login" id="login" novalidate hidden>
+  <h1>เข้าสู่ระบบผู้ดูแล</h1>
+  <p class="sub">สำหรับเจ้าหน้าที่กลุ่มบริหารวิชาการ เพื่อเพิ่มประกาศ ปฏิทิน และเอกสาร</p>
+  <label for="pw">รหัสผ่านผู้ดูแล<input id="pw" type="password" autocomplete="current-password" required></label>
+  <p class="err" id="login-err" role="alert"></p>
+  <button class="btn" type="submit" id="login-btn">เข้าสู่ระบบ</button>
+  <p class="hint">ระบบจะจำการเข้าสู่ระบบไว้ 7 วันบนเครื่องนี้ ถ้าใช้เครื่องส่วนกลาง กด "ออกจากระบบ" ทุกครั้ง</p>
+</form>
+
+<main class="wrap panel" id="panel" hidden>
+  <div class="panel-head">
+    <h1>จัดการข้อมูลหน้าเว็บ</h1>
+    <p>เพิ่มหรือลบรายการได้ที่นี่ หน้าเว็บจะแสดงข้อมูลใหม่ทันทีที่มีคนเปิดหรือรีเฟรช</p>
+  </div>
+  <div class="state" id="state" role="status">กำลังโหลดข้อมูล…</div>
+
+  <div class="tabs" role="tablist">
+    <button role="tab" id="tab-announcements" aria-controls="pane-announcements" aria-selected="true" type="button">ประกาศ<span class="n" data-n="announcements">0</span></button>
+    <button role="tab" id="tab-calendar" aria-controls="pane-calendar" aria-selected="false" type="button">ปฏิทินวิชาการ<span class="n" data-n="calendar">0</span></button>
+    <button role="tab" id="tab-evalCalendar" aria-controls="pane-evalCalendar" aria-selected="false" type="button">ปฏิทินงานวัดผล<span class="n" data-n="evalCalendar">0</span></button>
+    <button role="tab" id="tab-documents" aria-controls="pane-documents" aria-selected="false" type="button">เอกสาร<span class="n" data-n="documents">0</span></button>
+    <button role="tab" id="tab-timetable" aria-controls="pane-timetable" aria-selected="false" type="button">ตารางสอน / ตารางเรียน</button>
+  </div>
+
+  <section class="grid" id="pane-announcements" role="tabpanel" aria-labelledby="tab-announcements">
+    <form class="card" data-kind="announcements" novalidate>
+      <h2>เพิ่มประกาศ</h2>
+      <label for="a-title">หัวข้อประกาศ<input id="a-title" name="title" maxlength="200" required></label>
+      <div class="row2">
+        <label for="a-date">วันที่<input id="a-date" name="date" type="date" required></label>
+        <label for="a-pin">ประเภท<select id="a-pin" name="pinned"><option value="1">ประกาศ (ปักหมุด)</option><option value="">ข่าว</option></select></label>
+      </div>
+      <label for="a-file">ไฟล์แนบ (ถ้ามี)<input id="a-file" type="file"></label>
+      <p class="note-sm">ไฟล์จะเก็บใน Google Drive ของโรงเรียน แยกโฟลเดอร์ตามเมนูและเดือน ไม่เกิน 20 MB</p>
+      <p class="err"></p><p class="ok" hidden></p>
+      <button class="btn" type="submit">เพิ่มประกาศ</button>
+    </form>
+    <div class="card"><h2>ประกาศทั้งหมด</h2><ul class="items" data-list="announcements"></ul></div>
+  </section>
+
+  <section class="grid" id="pane-calendar" role="tabpanel" aria-labelledby="tab-calendar" hidden>
+    <form class="card" data-kind="calendar" novalidate>
+      <h2>เพิ่มรายการในปฏิทินวิชาการ</h2>
+      <label for="c-title">ชื่อรายการ<input id="c-title" name="title" maxlength="200" required></label>
+      <div class="row2">
+        <label for="c-start">วันเริ่ม<input id="c-start" name="start" type="date" required></label>
+        <label for="c-end">วันสิ้นสุด (ถ้ามี)<input id="c-end" name="end" type="date"></label>
+      </div>
+      <label for="c-type">ประเภท<select id="c-type" name="type"><option value="event">กิจกรรม</option><option value="deadline">กำหนดส่ง</option><option value="exam">สอบ</option></select></label>
+      <label for="c-note">หมายเหตุ (ถ้ามี)<input id="c-note" name="note" maxlength="300"></label>
+      <label for="c-file">ไฟล์แนบ (ถ้ามี) เช่น ตารางสอบ<input id="c-file" type="file"></label>
+      <p class="note-sm">ไฟล์จะเก็บใน Google Drive ของโรงเรียน แยกโฟลเดอร์ตามเมนูและเดือน ไม่เกิน 20 MB</p>
+      <p class="err"></p><p class="ok" hidden></p>
+      <button class="btn" type="submit">เพิ่มในปฏิทิน</button>
+    </form>
+    <div class="card"><h2>รายการทั้งหมด</h2><ul class="items" data-list="calendar"></ul></div>
+  </section>
+
+  <section class="grid" id="pane-evalCalendar" role="tabpanel" aria-labelledby="tab-evalCalendar" hidden>
+    <form class="card" data-kind="evalCalendar" novalidate>
+      <h2>เพิ่มรายการงานวัดผล</h2>
+      <label for="e-title">ชื่อรายการ<input id="e-title" name="title" maxlength="200" required></label>
+      <div class="row2">
+        <label for="e-start">วันเริ่ม<input id="e-start" name="start" type="date" required></label>
+        <label for="e-end">วันสิ้นสุด (ถ้ามี)<input id="e-end" name="end" type="date"></label>
+      </div>
+      <label for="e-who">ใครต้องทำ<select id="e-who" name="who"><option value="t">ครู</option><option value="s">นักเรียน</option><option value="a">ทุกคน</option></select></label>
+      <label for="e-file">ไฟล์แนบ (ถ้ามี) เช่น แบบคำร้อง<input id="e-file" type="file"></label>
+      <p class="note-sm">ไฟล์จะเก็บใน Google Drive ของโรงเรียน แยกโฟลเดอร์ตามเมนูและเดือน ไม่เกิน 20 MB</p>
+      <p class="err"></p><p class="ok" hidden></p>
+      <button class="btn" type="submit">เพิ่มรายการ</button>
+    </form>
+    <div class="card"><h2>รายการทั้งหมด</h2><ul class="items" data-list="evalCalendar"></ul></div>
+  </section>
+
+  <section class="grid" id="pane-documents" role="tabpanel" aria-labelledby="tab-documents" hidden>
+    <form class="card" data-kind="documents" novalidate>
+      <h2>เพิ่มเอกสาร</h2>
+      <label for="d-title">ชื่อเอกสาร<input id="d-title" name="title" maxlength="200" required></label>
+      <label for="d-used">ใช้ทำอะไร<input id="d-used" name="usedFor" maxlength="300" required></label>
+      <div class="row2">
+        <label for="d-unit">งาน<select id="d-unit" name="unit"><option>หลักสูตร</option><option>วัดผล</option><option>ทะเบียน</option><option>นิเทศ</option></select></label>
+        <label for="d-format">ชนิดไฟล์<select id="d-format" name="format"><option>DOCX</option><option>XLSX</option><option>PDF</option><option>PPTX</option><option>JPG</option><option>PNG</option><option>อื่นๆ</option></select></label>
+      </div>
+      <label for="d-file">อัปโหลดไฟล์เอกสาร<input id="d-file" type="file"></label>
+      <p class="note-sm">ไฟล์จะเก็บใน Google Drive ของโรงเรียน แยกโฟลเดอร์ตามเมนูและเดือน ไม่เกิน 20 MB</p>
+      <label for="d-url">หรือวางลิงก์ Google Drive ที่มีอยู่แล้ว<input id="d-url" name="driveUrl" type="url" maxlength="500" placeholder="https://drive.google.com/..."></label>
+      <p class="err"></p><p class="ok" hidden></p>
+      <button class="btn" type="submit">เพิ่มเอกสาร</button>
+    </form>
+    <div class="card"><h2>เอกสารทั้งหมด</h2><ul class="items" data-list="documents"></ul></div>
+  </section>
+  <section class="grid" id="pane-timetable" role="tabpanel" aria-labelledby="tab-timetable" hidden>
+    <form class="card tt-form" data-key="teachTableUrl" novalidate>
+      <h2>ตารางสอน</h2>
+      <p class="note-sm" style="margin-top:0">ปุ่ม "📅 ตารางสอน" ในหน้าปฏิทินวิชาการจะเปิดลิงก์นี้</p>
+      <label for="teachTableUrl-url">วางลิงก์<input id="teachTableUrl-url" class="tt-url" type="url" maxlength="500" placeholder="https://docs.google.com/spreadsheets/d/... (ตารางสอนครู)"></label>
+      <label for="teachTableUrl-file">หรืออัปโหลดไฟล์ (PDF/รูป/Excel)<input id="teachTableUrl-file" class="tt-file" type="file"></label>
+      <p class="err tt-err"></p><p class="ok tt-ok" hidden></p>
+      <div class="acts" style="justify-content:flex-start;align-items:center">
+        <button class="btn tt-save" type="submit">บันทึกตารางสอน</button>
+        <a class="pill-btn tt-view" href="#" target="_blank" rel="noopener" hidden>↗ เปิดดูลิงก์ปัจจุบัน</a>
+        <button class="del tt-clear" type="button" hidden>ลบลิงก์</button>
+      </div>
+      <p class="note-sm tt-current" style="word-break:break-all">ยังไม่มีลิงก์</p>
+    </form>
+    <form class="card tt-form" data-key="studyTableUrl" novalidate>
+      <h2>ตารางเรียน</h2>
+      <p class="note-sm" style="margin-top:0">ปุ่ม "📅 ตารางเรียน" ในหน้าปฏิทินวิชาการจะเปิดลิงก์นี้</p>
+      <label for="studyTableUrl-url">วางลิงก์<input id="studyTableUrl-url" class="tt-url" type="url" maxlength="500" placeholder="https://docs.google.com/spreadsheets/d/... (ตารางเรียนนักเรียน)"></label>
+      <label for="studyTableUrl-file">หรืออัปโหลดไฟล์ (PDF/รูป/Excel)<input id="studyTableUrl-file" class="tt-file" type="file"></label>
+      <p class="err tt-err"></p><p class="ok tt-ok" hidden></p>
+      <div class="acts" style="justify-content:flex-start;align-items:center">
+        <button class="btn tt-save" type="submit">บันทึกตารางเรียน</button>
+        <a class="pill-btn tt-view" href="#" target="_blank" rel="noopener" hidden>↗ เปิดดูลิงก์ปัจจุบัน</a>
+        <button class="del tt-clear" type="button" hidden>ลบลิงก์</button>
+      </div>
+      <p class="note-sm tt-current" style="word-break:break-all">ยังไม่มีลิงก์</p>
+    </form>
+    <p class="note-sm" style="grid-column:1/-1">ไฟล์ที่อัปโหลดจะเก็บใน Google Drive โฟลเดอร์ ปฏิทินวิชาการ แยกตามเดือน ไม่เกิน 20 MB ถ้าใช้ Google Sheets ให้ตั้งแชร์เป็น "ทุกคนที่มีลิงก์ดูได้"</p>
+  </section>
+</main>
+
+<script>
+(function(){
+  var data={announcements:[],calendar:[],evalCalendar:[],documents:[]};
+  var TH_M=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+  function th(s){ if(!s) return ''; var p=s.split('-'); return (+p[2])+' '+TH_M[+p[1]-1]+' '+(+p[0]+543); }
+  function today(){ var d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+  var TYPE={event:'กิจกรรม',deadline:'กำหนดส่ง',exam:'สอบ'}, WHO={t:'ครู',s:'นักเรียน',a:'ทุกคน'};
+  var state=document.getElementById('state');
+
+  function api(method, path, body){
+    return fetch('/api/admin/'+path,{method:method,headers:{'content-type':'application/json'},body:body?JSON.stringify(body):undefined,credentials:'same-origin'})
+      .then(function(r){ return r.json().catch(function(){return {};}).then(function(j){ if(!r.ok) throw new Error(j.error||('HTTP '+r.status)); return j; }); });
+  }
+
+  function load(){
+    return fetch('/api/site',{cache:'no-store'}).then(function(r){ if(!r.ok) throw new Error(); return r.json(); }).then(function(s){
+      data.announcements=s.announcements; data.calendar=s.calendar; data.evalCalendar=s.evalCalendar; data.documents=s.documents; showTimetables(s.settings||{});
+      state.hidden=true; render();
+    }).catch(function(){ state.hidden=false; state.className='state fail'; state.textContent='โหลดข้อมูลไม่สำเร็จ ลองรีเฟรชหน้านี้อีกครั้ง'; });
+  }
+
+  // sign-in
+  var loginForm=document.getElementById('login'), panel=document.getElementById('panel'), logoutBtn=document.getElementById('logout');
+  function showPanel(signed){ loginForm.hidden=signed; panel.hidden=!signed; logoutBtn.hidden=!signed; }
+  function checkAuth(){
+    return api('GET','whoami').then(function(j){ document.getElementById('who').textContent=j.email; showPanel(true); load(); })
+      .catch(function(){ showPanel(false); document.getElementById('pw').focus(); });
+  }
+  loginForm.addEventListener('submit',function(e){
+    e.preventDefault();
+    var pw=document.getElementById('pw'), err=document.getElementById('login-err'), b=document.getElementById('login-btn');
+    if(!pw.value){ err.textContent='กรอกรหัสผ่านก่อน'; pw.focus(); return; }
+    b.disabled=true; err.textContent='';
+    fetch('/api/login',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({password:pw.value}),credentials:'same-origin'})
+      .then(function(r){ return r.json().catch(function(){return {};}).then(function(j){ if(!r.ok) throw new Error(j.error||('HTTP '+r.status)); }); })
+      .then(function(){ pw.value=''; return checkAuth(); })
+      .catch(function(e2){ err.textContent=e2.message; pw.select(); })
+      .then(function(){ b.disabled=false; });
+  });
+  logoutBtn.addEventListener('click',function(){
+    fetch('/api/logout',{method:'POST',credentials:'same-origin'}).then(function(){ document.getElementById('who').textContent=''; showPanel(false); });
+  });
+
+  // tabs
+  var tabs=[].slice.call(document.querySelectorAll('[role=tab]'));
+  tabs.forEach(function(t){ t.addEventListener('click',function(){
+    tabs.forEach(function(x){ var on=x===t; x.setAttribute('aria-selected',String(on)); document.getElementById(x.getAttribute('aria-controls')).hidden=!on; });
+  }); });
+
+  // Upload: get a signed ticket from our API, then send the file straight to the
+  // Apps Script that saves it in Google Drive (menu folder / month folder).
+  function uploadFile(menu,file,status){
+    if(file.size>20*1024*1024) return Promise.reject(new Error('ไฟล์ใหญ่เกิน 20 MB'));
+    status('กำลังเตรียมอัปโหลด…');
+    return api('POST','upload-ticket',{menu:menu}).then(function(t){
+      return new Promise(function(res,rej){ var r=new FileReader(); r.onload=function(){ res(String(r.result).split(',')[1]||''); }; r.onerror=function(){ rej(new Error('อ่านไฟล์ไม่ได้')); }; r.readAsDataURL(file); })
+        .then(function(data){
+          status('กำลังอัปโหลด "'+file.name+'" ไป Google Drive…');
+          return fetch(t.uploadUrl,{method:'POST',headers:{'content-type':'text/plain;charset=utf-8'},
+            body:JSON.stringify({menu:t.menu,exp:t.exp,sig:t.sig,filename:file.name,mimeType:file.type,data:data})});
+        })
+        .then(function(r){ return r.json().catch(function(){ throw new Error('Google Drive ตอบกลับไม่ถูกต้อง'); }); })
+        .then(function(j){ if(!j.ok) throw new Error(j.error||'อัปโหลดไม่สำเร็จ'); status('อัปโหลดแล้ว: '+j.folder); return j; });
+    });
+  }
+  function guessFormat(name,fallback){
+    var ext=(name.split('.').pop()||'').toLowerCase();
+    return {doc:'DOCX',docx:'DOCX',xls:'XLSX',xlsx:'XLSX',pdf:'PDF',ppt:'PPTX',pptx:'PPTX',jpg:'JPG',jpeg:'JPG',png:'PNG'}[ext]||'อื่นๆ';
+  }
+
+
+  // timetable links (settings.teachTableUrl / settings.studyTableUrl)
+  var ttForms=[].slice.call(document.querySelectorAll('.tt-form'));
+  function showTimetables(settings){
+    ttForms.forEach(function(f){
+      var url=settings[f.dataset.key]||'', v=f.querySelector('.tt-view'), c=f.querySelector('.tt-clear'), inp=f.querySelector('.tt-url');
+      f.querySelector('.tt-current').textContent=url?('ลิงก์ปัจจุบัน: '+url):'ยังไม่มีลิงก์';
+      v.hidden=!url; c.hidden=!url; if(url) v.href=url;
+      if(document.activeElement!==inp) inp.value=url;
+    });
+  }
+  ttForms.forEach(function(f){
+    var key=f.dataset.key, err=f.querySelector('.tt-err'), ok=f.querySelector('.tt-ok'), btn=f.querySelector('.tt-save'), c=f.querySelector('.tt-clear');
+    f.addEventListener('submit',function(e){
+      e.preventDefault();
+      var url=f.querySelector('.tt-url').value.trim(), fi=f.querySelector('.tt-file'), file=fi.files[0];
+      err.textContent=''; ok.hidden=true;
+      if(!file && !url){ err.textContent='วางลิงก์ หรือเลือกไฟล์ก่อน'; return; }
+      if(!file && !/^https:\/\//.test(url)){ err.textContent='ลิงก์ต้องขึ้นต้นด้วย https://'; return; }
+      btn.disabled=true;
+      var pre = file ? uploadFile('calendar',file,function(m){ ok.textContent=m; ok.hidden=false; }).then(function(u){ url=u.url; }) : Promise.resolve();
+      pre.then(function(){ return api('PUT','settings',{key:key,url:url}); })
+        .then(function(){ ok.textContent='บันทึกแล้ว'; ok.hidden=false; fi.value=''; return load(); })
+        .catch(function(e2){ err.textContent='บันทึกไม่สำเร็จ: '+e2.message; })
+        .then(function(){ btn.disabled=false; });
+    });
+    c.addEventListener('click',function(){
+      if(!c.classList.contains('sure')){ c.classList.add('sure'); c.textContent='ยืนยันลบลิงก์'; return; }
+      c.disabled=true;
+      api('PUT','settings',{key:key,url:''}).then(function(){ f.querySelector('.tt-url').value=''; return load(); })
+        .catch(function(e2){ err.textContent='ลบไม่สำเร็จ: '+e2.message; })
+        .then(function(){ c.disabled=false; c.classList.remove('sure'); c.textContent='ลบลิงก์'; });
+    });
+  });
+
+  function describe(kind,it){
+    if(kind==='announcements') return th(it.date)+' · '+(it.pinned?'ประกาศ':'ข่าว');
+    if(kind==='calendar') return th(it.start)+(it.end?' – '+th(it.end):'')+' · '+TYPE[it.type];
+    if(kind==='evalCalendar') return th(it.start)+(it.end?' – '+th(it.end):'')+' · '+WHO[it.who];
+    return 'งาน'+it.unit+' · '+it.format+(it.driveUrl?' · มีลิงก์':' · ยังไม่มีลิงก์')+' · ปรับปรุง '+th(it.updated);
+  }
+
+  function render(){
+    Object.keys(data).forEach(function(kind){
+      var ul=document.querySelector('[data-list='+kind+']'); ul.innerHTML='';
+      document.querySelector('[data-n='+kind+']').textContent=data[kind].length;
+      if(!data[kind].length){ var e=document.createElement('li'); e.className='empty'; e.textContent='ยังไม่มีรายการ'; ul.appendChild(e); return; }
+      data[kind].forEach(function(it){
+        var li=document.createElement('li'), box=document.createElement('div'), b=document.createElement('b'), s=document.createElement('span');
+        b.textContent=it.title; s.textContent=describe(kind,it)+(it.attachmentUrl?' · 📎 มีไฟล์แนบ':'');
+        box.appendChild(b); box.appendChild(s); li.appendChild(box);
+        var acts=document.createElement('div'); acts.className='acts';
+        var del=document.createElement('button'); del.type='button'; del.className='del'; del.textContent='ลบ'; del.setAttribute('aria-label','ลบ '+it.title);
+        var no=document.createElement('button'); no.type='button'; no.className='cancel'; no.textContent='ยกเลิก'; no.hidden=true;
+        del.addEventListener('click',function(){
+          if(!del.classList.contains('sure')){ del.classList.add('sure'); del.textContent='ยืนยันลบ'; no.hidden=false; return; }
+          del.disabled=true;
+          api('DELETE',kind+'/'+it.id).then(load).catch(function(e){ del.disabled=false; s.textContent='ลบไม่สำเร็จ: '+e.message; });
+        });
+        no.addEventListener('click',function(){ del.classList.remove('sure'); del.textContent='ลบ'; no.hidden=true; });
+        acts.appendChild(no); acts.appendChild(del); li.appendChild(acts); ul.appendChild(li);
+      });
+    });
+  }
+
+  document.querySelectorAll('form[data-kind]').forEach(function(f){
+    var kind=f.dataset.kind, err=f.querySelector('.err'), ok=f.querySelector('.ok'), btn=f.querySelector('button[type=submit]');
+    if(f.elements.date) f.elements.date.value=today();
+    f.addEventListener('submit',function(e){
+      e.preventDefault(); ok.hidden=true; err.textContent='';
+      var missing=[].slice.call(f.querySelectorAll('[required]')).filter(function(x){ return !x.value.trim(); });
+      if(missing.length){ err.textContent='กรอกช่อง "'+missing[0].parentNode.firstChild.textContent.trim()+'" ก่อน'; missing[0].focus(); return; }
+      var it={}; [].slice.call(f.elements).forEach(function(x){ if(x.name) it[x.name]=x.value.trim(); });
+      if(it.end && it.start && it.end<it.start){ err.textContent='วันสิ้นสุดต้องไม่ก่อนวันเริ่ม'; return; }
+      if(kind==='announcements') it.pinned=!!it.pinned;
+      var fileIn=f.querySelector('input[type=file]'), file=fileIn&&fileIn.files[0];
+      if(kind==='documents' && !file && !it.driveUrl){ err.textContent='เลือกไฟล์เอกสาร หรือวางลิงก์ Google Drive'; return; }
+      btn.disabled=true;
+      var pre = file ? uploadFile(kind,file,function(m){ ok.textContent=m; ok.hidden=false; }).then(function(u){
+          if(kind==='documents'){ it.driveUrl=u.url; it.format=guessFormat(file.name, it.format); }
+          else { it.attachmentUrl=u.url; it.attachmentName=file.name; }
+        }) : Promise.resolve();
+      pre.then(function(){ return api('POST',kind,it); }).then(function(){
+        ok.textContent='เพิ่ม "'+it.title+'" แล้ว'; ok.hidden=false;
+        f.reset(); if(f.elements.date) f.elements.date.value=today();
+        return load();
+      }).catch(function(e2){ err.textContent='บันทึกไม่สำเร็จ: '+e2.message; })
+        .then(function(){ btn.disabled=false; });
+    });
+  });
+
+  checkAuth();
+})();
+</script>
+</body>
+</html>

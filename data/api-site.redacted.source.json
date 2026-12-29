@@ -1,0 +1,258 @@
+{
+  "settings": {
+    "term": "2/2569",
+    "termStart": "2026-11-01",
+    "termEnd": "2027-03-31",
+    "teachTableUrl": "https://drive.google.com/drive/folders/[REDACTED_ID]",
+    "studyTableUrl": "https://drive.google.com/drive/folders/[REDACTED_ID]"
+  },
+  "announcements": [
+    {
+      "id": 3,
+      "date": "2026-11-17",
+      "title": "ส่งแผนการจัดการเรียนรู้ ภาคเรียนที่ 2/2569 ผ่านหัวหน้ากลุ่มสาระ",
+      "body": "",
+      "audience": "teacher",
+      "pinned": true,
+      "attachmentUrl": "https://drive.google.com/file/d/[REDACTED_ID]/view",
+      "attachmentName": "Gemini_Generated_Image_76ofzs76ofzs76of.jfif"
+    },
+    {
+      "id": 1,
+      "date": "2026-11-14",
+      "title": "ส่งแผนการจัดการเรียนรู้ ภาคเรียนที่ 2/2569 ผ่านหัวหน้ากลุ่มสาระ",
+      "body": "",
+      "audience": "teacher",
+      "pinned": true
+    },
+    {
+      "id": 2,
+      "date": "2026-11-10",
+      "title": "ประชุมครูวัดผลประจำกลุ่มสาระ เรื่องการออกข้อสอบกลางภาค",
+      "body": "",
+      "audience": "teacher",
+      "pinned": false
+    }
+  ],
+  "calendar": [
+    {
+      "id": 14,
+      "start": "2026-11-17",
+      "end": "2026-11-21",
+      "title": "กิจกรรมมัคคุเทศก์แหล่งเรียนรู้ภูมิปัญญาท้องถิ่น กิจกรรม Open House กิจกรรม จิตอาสาโรงเรียนพี่โรงเรียนน้อง FLAP",
+      "type": "event",
+      "audience": "all",
+      "note": ""
+    },
+    {
+      "id": 15,
+      "start": "2026-11-20",
+      "title": "แข่งกรีฑา ระดับสหวิทยาเขต ณ โรงเรียนเตรียมอุดมศึกษาพัฒนาการ อุบลราชธานี",
+      "type": "event",
+      "audience": "all",
+      "note": ""
+    },
+    {
+      "id": 16,
+      "start": "2026-11-20",
+      "title": "โครงการอบรมและประกวดมารยาทไทย",
+      "type": "event",
+      "audience": "all",
+      "note": ""
+    },
+    {
+      "id": 17,
+      "start": "2026-11-21",
+      "title": "สนามสอบโรงเรียนกำเนิดวิทย์",
+      "type": "event",
+      "audience": "all",
+      "note": ""
+    },
+    {
+      "id": 18,
+      "start": "2026-11-22",
+      "end": "2026-11-22",
+      "title": "ค่ายปฏิบัติ การวิทยาศาสตร์ โครงการ AP ม.3",
+      "type": "event",
+      "audience": "all",
+      "note": ""
+    },
+    {
+      "id": 19,
+      "start": "2026-11-22",
+      "end": "2026-11-22",
+      "title": "ประชุมผู้ปกครอง",
+      "type": "event",
+      "audience": "all",
+      "note": ""
+    },
+    {
+      "id": 20,
+      "start": "2026-11-22",
+      "end": "2026-11-22",
+      "title": "สอบ NETO",
+      "type": "event",
+      "audience": "all",
+      "note": ""
+    },
+    {
+      "id": 21,
+      "start": "2026-11-23",
+      "end": "2026-11-23",
+      "title": "การแข่งขันศิลปหัตถกรรม",
+      "type": "event",
+      "audience": "all",
+      "note": ""
+    },
+    {
+      "id": 22,
+      "start": "2026-11-25",
+      "end": "2026-11-27",
+      "title": "กีฬาภายใน \"ไทรงามเกมส์ 2569\"",
+      "type": "event",
+      "audience": "all",
+      "note": ""
+    },
+    {
+      "id": 23,
+      "start": "2026-11-28",
+      "end": "2026-11-28",
+      "title": "Science Test",
+      "type": "exam",
+      "audience": "all",
+      "note": ""
+    },
+    {
+      "id": 24,
+      "start": "2026-11-29",
+      "end": "2026-11-29",
+      "title": "Thai Test 2026",
+      "type": "exam",
+      "audience": "all",
+      "note": ""
+    },
+    {
+      "id": 25,
+      "start": "2026-11-29",
+      "end": "2026-11-29",
+      "title": "Social Test",
+      "type": "exam",
+      "audience": "all",
+      "note": ""
+    },
+    {
+      "id": 26,
+      "start": "2026-12-02",
+      "end": "2026-12-02",
+      "title": "อบรม YC",
+      "type": "event",
+      "audience": "all",
+      "note": ""
+    },
+    {
+      "id": 27,
+      "start": "2026-12-21",
+      "end": "2026-12-25",
+      "title": "สอบกลางภาคเรียนที่ 2/2569",
+      "type": "exam",
+      "audience": "all",
+      "note": ""
+    }
+  ],
+  "evalCalendar": [],
+  "documents": [
+    {
+      "id": 19,
+      "title": "ไฟล์ ปพ.5 (ทำมือ)",
+      "usedFor": "ใช้สำหรับทำ ปพ.5 (ทำมือ)",
+      "unit": "วัดผล",
+      "audience": "teacher",
+      "format": "อื่นๆ",
+      "driveUrl": "https://drive.google.com/file/d/[REDACTED_ID]/view",
+      "updated": "2026-11-17"
+    },
+    {
+      "id": 18,
+      "title": "แบบฟอร์มขออนุมัติผลการเรียนซ้ำ กรณีติด มส.",
+      "usedFor": "กรณีนักเรียนส่งงานครบ ต้องการเปลี่ยนผลการเรียน",
+      "unit": "วัดผล",
+      "audience": "teacher",
+      "format": "PDF",
+      "driveUrl": "https://drive.google.com/file/d/[REDACTED_ID]/view",
+      "updated": "2026-11-17"
+    },
+    {
+      "id": 17,
+      "title": "แบบคำร้องขอลงทะเบียนเรียนซ้ำรายวิชา กรณีติด มส",
+      "usedFor": "ลงทะเบียนเรียนซ้ำรายวิชา กรณีติด มส",
+      "unit": "วัดผล",
+      "audience": "teacher",
+      "format": "PDF",
+      "driveUrl": "https://drive.google.com/file/d/[REDACTED_ID]/view",
+      "updated": "2026-11-17"
+    },
+    {
+      "id": 15,
+      "title": "ฟอร์มบันทึกแก้ไขผลการเรียน 0 ร มผ",
+      "usedFor": "แก้ไขผลการเรียน 0 ร มผ",
+      "unit": "วัดผล",
+      "audience": "teacher",
+      "format": "PDF",
+      "driveUrl": "https://drive.google.com/file/d/[REDACTED_ID]/view",
+      "updated": "2026-11-17"
+    }
+  ],
+  "guides": [
+    {
+      "id": 1,
+      "title": "ส่งต้นฉบับข้อสอบ",
+      "steps": [
+        "ดาวน์โหลดหัวกระดาษข้อสอบ",
+        "ทำข้อสอบและเฉลย ให้หัวหน้ากลุ่มสาระตรวจ",
+        "กรอกแบบบันทึกส่งต้นฉบับข้อสอบ",
+        "ใส่ซองปิดผนึก ส่งงานวัดผลภายในกำหนด"
+      ]
+    },
+    {
+      "id": 2,
+      "title": "บันทึกคะแนนใน SGS",
+      "steps": [
+        "เข้าสู่ระบบ SGS ด้วยบัญชีครู",
+        "เลือกปีการศึกษา 2569 ภาคเรียนที่ 2 และรายวิชา",
+        "กรอกคะแนนเก็บและคะแนนสอบตามโครงสร้างรายวิชา",
+        "ตรวจผลการเรียน แล้วกดบันทึก",
+        "แจ้งงานวัดผลเมื่อบันทึกครบ"
+      ]
+    },
+    {
+      "id": 3,
+      "title": "ส่ง ปพ.5",
+      "steps": [
+        "ตรวจเวลาเรียนและคะแนนครบทุกช่อง",
+        "สั่งพิมพ์ ปพ.5 จาก SGS",
+        "ลงนามครูประจำวิชา",
+        "ส่งหัวหน้ากลุ่มสาระตรวจ แล้วส่งงานวัดผล"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": 1,
+      "title": "เวลาเรียนไม่ถึง 80% ได้ \"มส.\"",
+      "body": "ยื่นคำร้องขอมีสิทธิ์สอบ และทำงานชดเชยเวลาเรียนกับครูประจำวิชา",
+      "status": "รอยืนยัน"
+    },
+    {
+      "id": 2,
+      "title": "ได้ \"0\" หรือ \"ร\" สอบแก้ตัวได้ไม่เกิน 2 ครั้ง",
+      "body": "ผลการแก้ตัวได้ไม่เกินระดับ 1 และต้องแก้ให้เสร็จภายในปีการศึกษา",
+      "status": "รอยืนยัน"
+    },
+    {
+      "id": 3,
+      "title": "ส่งคะแนนช้ากว่ากำหนด",
+      "body": "ครูแจ้งงานวัดผลเป็นลายลักษณ์อักษรก่อนครบกำหนด",
+      "status": "รอยืนยัน"
+    }
+  ]
+}
